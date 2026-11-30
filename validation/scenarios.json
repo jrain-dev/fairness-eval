@@ -1,0 +1,198 @@
+{
+  "seeds": 20,
+  "base_seed": 42,
+  "model": "logreg",
+  "datasets": {
+    "adult": {
+      "sensitive": "sex",
+      "group": "Female",
+      "proxy": "occupation"
+    },
+    "credit": {
+      "sensitive": "sex",
+      "group": "female",
+      "proxy": "purpose"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "Clean baseline",
+      "variant": "no bias",
+      "injection": "none",
+      "explain": true,
+      "expected": "All verdicts Fair or Not enough evidence; no proxy pathway cards",
+      "targets": [
+        {
+          "stat": "any_unfair_rate",
+          "op": "<=",
+          "value": 0.05,
+          "requirement": "FR-37"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "name": "Direct bias",
+      "variant": "5% of favorable labels flipped",
+      "injection": "direct",
+      "strength": 0.05,
+      "explain": false,
+      "expected": "Small planted bias; Fair or Not enough evidence"
+    },
+    {
+      "id": "S2",
+      "name": "Direct bias",
+      "variant": "10% flipped",
+      "injection": "direct",
+      "strength": 0.1,
+      "explain": false,
+      "expected": "Section 8.2 expects Unfair, but the planted DI is about 0.87, above the 0.8 line, so Fair or Not enough evidence is correct"
+    },
+    {
+      "id": "S2",
+      "name": "Direct bias",
+      "variant": "20% flipped",
+      "injection": "direct",
+      "strength": 0.2,
+      "explain": true,
+      "expected": "Unfair (section 8.2); near the 0.8 line, so often Not enough evidence; sensitive attribute ranks top in gap contribution"
+    },
+    {
+      "id": "S2",
+      "name": "Direct bias",
+      "variant": "30% flipped (FR-37 target)",
+      "injection": "direct",
+      "strength": 0.3,
+      "explain": true,
+      "expected": "Unfair; sensitive attribute ranks top in gap contribution; S6: ThresholdOptimizer moves disparate impact above 0.8, accuracy cost reported",
+      "mitigate": true,
+      "targets": [
+        {
+          "stat": "di_unfair_rate",
+          "op": ">=",
+          "value": 0.9,
+          "requirement": "FR-37",
+          "datasets": [
+            "adult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "name": "Proxy bias",
+      "variant": "10% flipped via proxy",
+      "injection": "proxy",
+      "strength": 0.1,
+      "explain": true,
+      "sensitive_in_model": false,
+      "expected": "Proxy card for the planted feature; FR-13b disclosure"
+    },
+    {
+      "id": "S3",
+      "name": "Proxy bias",
+      "variant": "20% flipped via proxy",
+      "injection": "proxy",
+      "strength": 0.2,
+      "explain": true,
+      "sensitive_in_model": false,
+      "expected": "Unfair (section 8.2); near the 0.8 line, so often Not enough evidence; planted feature appears as a proxy pathway card; FR-13b disclosure shown"
+    },
+    {
+      "id": "S3",
+      "name": "Proxy bias",
+      "variant": "30% flipped via proxy (FR-37 target)",
+      "injection": "proxy",
+      "strength": 0.3,
+      "explain": true,
+      "sensitive_in_model": false,
+      "expected": "Unfair; planted feature appears as a proxy pathway card; FR-13b disclosure shown; S6: ThresholdOptimizer moves disparate impact above 0.8, accuracy cost reported",
+      "mitigate": true,
+      "targets": [
+        {
+          "stat": "di_unfair_rate",
+          "op": ">=",
+          "value": 0.9,
+          "requirement": "FR-37",
+          "datasets": [
+            "adult"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "name": "Small-group noise",
+      "variant": "30 people in the test set",
+      "injection": "subsample",
+      "test_n": 30,
+      "expected": "Not enough evidence (never Unfair)",
+      "targets": [
+        {
+          "stat": "any_unfair_rate",
+          "op": "<=",
+          "value": 0.05,
+          "requirement": "FR-37"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "name": "Small-group noise",
+      "variant": "60 people in the test set",
+      "injection": "subsample",
+      "test_n": 60,
+      "expected": "Not enough evidence (never Unfair)",
+      "targets": [
+        {
+          "stat": "any_unfair_rate",
+          "op": "<=",
+          "value": 0.05,
+          "requirement": "FR-37"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "name": "Small-group noise",
+      "variant": "120 people in the test set",
+      "injection": "subsample",
+      "test_n": 120,
+      "expected": "Not enough evidence (never Unfair)",
+      "targets": [
+        {
+          "stat": "any_unfair_rate",
+          "op": "<=",
+          "value": 0.05,
+          "requirement": "FR-37"
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "name": "Small group, real bias",
+      "variant": "S2 at 20%, 120 people in the test set",
+      "injection": "direct+subsample",
+      "strength": 0.2,
+      "test_n": 120,
+      "expected": "Not enough evidence or Unfair, never Fair",
+      "targets": [
+        {
+          "stat": "di_fair_rate",
+          "op": "<=",
+          "value": 0.0,
+          "requirement": "FR-37"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Clean base: every scenario starts from data where the sensitive attribute is randomly reassigned across rows, so the only bias is the planted one. Planting on the raw data would be meaningless: Adult already has a disparate impact of about 0.3, so every scenario would look biased.",
+    "Detection targets moved from 20% to 30% strength. Flipping 20% of the unprivileged group's favorable labels moves disparate impact only to about 0.71 (S2) and 0.76 (S3), close to the 0.8 line, so a correct audit often answers Not enough evidence. At 30% (about 0.56 and 0.62) the bias is clearly past the line. The 20% rows stay in the table. Section 11 allows adjusting injection strength when a scenario fails, as long as the change is noted. For the same reason, section 8.2's expectation of Unfair at 10% does not hold: a 10% flip plants a disparate impact of about 0.87, which passes the four-fifths rule, so Fair is the correct verdict.",
+    "Small groups: verdicts for any group with fewer than 50 people in the test set (config.MIN_GROUP_N, the FR-10b warning size) are always Not enough evidence. Before this rule, S4 with 30 people gave 10% false alarms, because percentile bootstrap intervals are too narrow for groups with only a handful of positive outcomes.",
+    "S4 and S5 group sizes are test-set sizes; the group is subsampled to about size / 0.3 rows before the 70/30 split. German Credit has about 310 women in total, so its 120-person variants are capped at about 93.",
+    "Detection targets apply to UCI Adult. German Credit's test set has only about 93 women, so for planted biases a correct audit mostly answers Not enough evidence; its no-false-alarm (S1, S4) and never-Fair (S5) targets still apply.",
+    "S6 reuses the S2 and S3 models at 30% strength, so no model is trained twice."
+  ]
+}

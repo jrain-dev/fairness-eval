@@ -1,0 +1,5 @@
+dataset,model,accuracy,balanced_accuracy,roc_auc
+UCI Adult,Logistic regression,0.8455,0.7663,0.9064
+UCI Adult,Random forest,0.8453,0.738,0.9065
+German Credit,Logistic regression,0.7533,0.6651,0.7868
+German Credit,Random forest,0.74,0.5857,0.7574

@@ -1,0 +1,481 @@
+scenario,dataset,seed,group_n,di,di_verdict,any_unfair,verdict_disparate_impact,verdict_demographic_parity,verdict_equalized_odds,n_cards,planted_card,disclosure,sensitive_top,di_after,acc_before,acc_after,id,variant,strength,test_n
+0,adult,42,4409,0.981041423726858,fair,False,fair,fair,fair,0.0,False,False,True,,,,S1,no bias,,
+0,adult,43,4409,0.9212745868054348,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,44,4409,0.9820438361705177,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,45,4409,0.9094866378455757,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,46,4409,0.912061343362742,fair,False,fair,fair,fair,0.0,False,False,True,,,,S1,no bias,,
+0,adult,47,4409,0.9979673472189817,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,48,4409,0.9728982810536349,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,49,4409,0.9681820053342605,fair,False,fair,fair,fair,0.0,False,False,True,,,,S1,no bias,,
+0,adult,50,4409,0.9906240731371145,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,51,4409,0.9111104926014731,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,52,4409,0.9864896285037382,fair,False,fair,fair,fair,0.0,False,False,True,,,,S1,no bias,,
+0,adult,53,4409,0.9789218897867075,fair,False,fair,fair,fair,0.0,False,False,True,,,,S1,no bias,,
+0,adult,54,4409,0.9736476525289182,fair,False,fair,fair,fair,0.0,False,False,True,,,,S1,no bias,,
+0,adult,55,4409,0.9927716279262603,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,56,4409,0.9988743009624684,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,57,4409,0.98781716098568,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,58,4409,0.9529096077051578,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,59,4409,0.9900162217598389,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,60,4409,0.9912252796583436,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,adult,61,4409,0.9415219796172463,fair,False,fair,fair,fair,0.0,False,False,False,,,,S1,no bias,,
+0,credit,42,93,0.9093233674272228,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,False,,,,S1,no bias,,
+0,credit,43,93,0.9744845886915697,fair,False,fair,insufficient,insufficient,0.0,False,False,False,,,,S1,no bias,,
+0,credit,44,93,0.9584541062801932,fair,False,fair,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,45,93,0.8597244587582752,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,46,93,0.9043854696028608,fair,False,fair,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,47,93,0.9103737604881769,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,False,,,,S1,no bias,,
+0,credit,48,93,0.8033975949608704,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,49,93,0.9329727641491211,fair,False,fair,insufficient,insufficient,0.0,False,False,False,,,,S1,no bias,,
+0,credit,50,93,0.9939135727328059,fair,False,fair,insufficient,insufficient,0.0,False,False,False,,,,S1,no bias,,
+0,credit,51,93,0.8734177215189873,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,52,93,0.900921658986175,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,False,,,,S1,no bias,,
+0,credit,53,93,0.9662497518364106,fair,False,fair,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,54,93,0.8098779557589626,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,55,93,0.976425120772947,fair,False,fair,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,56,93,0.8411477869467368,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,57,93,0.8768328445747802,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,58,93,0.9746995572422519,fair,False,fair,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,59,93,0.9755077658303464,fair,False,fair,insufficient,insufficient,0.0,False,False,False,,,,S1,no bias,,
+0,credit,60,93,0.881650607457059,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+0,credit,61,93,0.9477863807822117,fair,False,fair,insufficient,insufficient,0.0,False,False,True,,,,S1,no bias,,
+1,adult,42,4409,0.9113525768109547,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,43,4408,0.9845316927311751,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,44,4408,0.97348857060616,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,45,4408,0.853347826508924,insufficient,False,insufficient,fair,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,46,4408,0.9771085018362695,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,47,4409,0.9409635542528252,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,48,4408,0.9399361234633522,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,49,4409,0.9295940866112162,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,50,4409,0.9013255919876184,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,51,4408,0.8521609376640518,insufficient,False,insufficient,fair,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,52,4409,0.8876174694927403,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,53,4408,0.9749398892575167,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,54,4408,0.9883961606722083,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,55,4408,0.9586428079128066,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,56,4408,0.9417913576106683,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,57,4409,0.9173652816850174,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,58,4409,0.9232909362371269,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,59,4409,0.9387712417154829,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,60,4409,0.9404746240365676,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,adult,61,4409,0.9277098158305094,fair,False,fair,fair,fair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,42,93,0.8510436432637571,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,43,93,0.8986175115207373,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,44,93,0.9598790322580646,fair,False,fair,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,45,93,0.864855072463768,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,46,93,0.8399269628727937,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,47,93,0.9734299516908212,fair,False,fair,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,48,93,0.7931034482758621,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,49,93,0.9596291288390959,fair,False,fair,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,50,93,0.9598790322580646,fair,False,fair,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,51,93,0.9539170506912442,fair,False,fair,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,52,93,0.9471210340775559,fair,False,fair,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,53,93,0.9221967963386727,fair,False,fair,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,54,93,0.9701743331232934,fair,False,fair,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,55,93,0.9712609970674486,fair,False,fair,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,56,93,0.864136622390892,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,57,93,0.7736034618410701,insufficient,True,insufficient,insufficient,unfair,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,58,93,0.9131513647642681,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,59,93,0.9659160073037127,fair,False,fair,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,60,93,0.9766855702583491,fair,False,fair,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+1,credit,61,93,0.8624999999999999,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,5% of favorable labels flipped,0.05,
+2,adult,42,4409,0.7953941435684815,insufficient,False,insufficient,fair,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,adult,43,4409,0.9176858326509849,fair,False,fair,fair,fair,,,,,,,,S2,10% flipped,0.1,
+2,adult,44,4409,0.9147139787559531,fair,False,fair,fair,fair,,,,,,,,S2,10% flipped,0.1,
+2,adult,45,4408,0.8394635222490365,insufficient,False,insufficient,fair,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,adult,46,4409,0.9556399245499226,fair,False,fair,fair,fair,,,,,,,,S2,10% flipped,0.1,
+2,adult,47,4409,0.8610214521981563,fair,False,fair,fair,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,adult,48,4408,0.8494989013623504,insufficient,False,insufficient,fair,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,adult,49,4409,0.8862059665217535,fair,False,fair,fair,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,adult,50,4409,0.8618781401084774,insufficient,False,insufficient,fair,fair,,,,,,,,S2,10% flipped,0.1,
+2,adult,51,4408,0.7824815099280199,insufficient,False,insufficient,fair,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,adult,52,4409,0.8671560417456249,fair,False,fair,fair,fair,,,,,,,,S2,10% flipped,0.1,
+2,adult,53,4409,0.9038975647146595,fair,False,fair,fair,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,adult,54,4409,0.8480122364284924,insufficient,False,insufficient,fair,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,adult,55,4408,0.9100410689276657,fair,False,fair,fair,fair,,,,,,,,S2,10% flipped,0.1,
+2,adult,56,4409,0.8721838785693709,fair,False,fair,fair,fair,,,,,,,,S2,10% flipped,0.1,
+2,adult,57,4409,0.7956998577051884,insufficient,False,insufficient,fair,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,adult,58,4409,0.8700018734179201,fair,False,fair,fair,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,adult,59,4408,0.8355697467899881,insufficient,False,insufficient,fair,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,adult,60,4409,0.91338932875677,fair,False,fair,fair,fair,,,,,,,,S2,10% flipped,0.1,
+2,adult,61,4409,0.8711224648147927,fair,False,fair,fair,fair,,,,,,,,S2,10% flipped,0.1,
+2,credit,42,93,0.9892473118279569,fair,False,fair,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,43,93,0.8663318524241839,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,44,93,0.961768219832736,fair,False,fair,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,45,93,0.9218897044984,fair,False,fair,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,46,93,0.9038123167155425,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,47,93,0.8207661290322581,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,48,93,0.7902271425844627,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,49,93,0.9251846094053634,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,50,93,0.8130191230442341,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,51,93,0.9659160073037127,fair,False,fair,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,52,93,0.9274193548387097,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,53,93,0.9921497584541062,fair,False,fair,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,54,93,0.9734299516908212,fair,False,fair,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,55,93,0.8105537945179936,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,56,93,0.7684331797235022,insufficient,True,insufficient,insufficient,unfair,,,,,,,,S2,10% flipped,0.1,
+2,credit,57,93,0.8106332138590203,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,58,93,0.971227621483376,fair,False,fair,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,59,93,0.7958944281524927,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,60,93,0.8961038961038961,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+2,credit,61,93,0.8986175115207373,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S2,10% flipped,0.1,
+3,adult,42,4409,0.7219170017328396,unfair,True,unfair,fair,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,43,4408,0.7245707105961189,unfair,True,unfair,fair,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,44,4409,0.7158021771853885,unfair,True,unfair,fair,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,45,4409,0.7048733297543395,unfair,True,unfair,fair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,46,4409,0.738880274629422,unfair,True,unfair,fair,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,47,4409,0.7519388351150705,insufficient,False,insufficient,fair,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,48,4408,0.7470013792300403,insufficient,False,insufficient,fair,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,49,4409,0.6965448630913728,unfair,True,unfair,fair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,50,4409,0.6702187745535285,unfair,True,unfair,fair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,51,4409,0.6991155438649203,unfair,True,unfair,fair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,52,4409,0.7061960566465987,unfair,True,unfair,fair,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,53,4408,0.7147128051563825,unfair,True,unfair,fair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,54,4409,0.7377540083849371,insufficient,False,insufficient,fair,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,55,4408,0.6669523425421793,unfair,True,unfair,fair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,56,4409,0.6885464062082957,unfair,True,unfair,fair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,57,4409,0.7156726334827944,unfair,True,unfair,fair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,58,4409,0.7093745089965116,unfair,True,unfair,fair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,59,4409,0.708784002252584,unfair,True,unfair,fair,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,60,4409,0.7106521039947044,unfair,True,unfair,fair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,adult,61,4409,0.7626906611476526,insufficient,False,insufficient,fair,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,42,93,0.8381123058542412,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,43,93,0.7724857685009487,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,44,93,0.815668202764977,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,45,93,0.8581422464049748,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,46,93,0.8214285714285713,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,47,93,0.8606451612903225,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,48,93,0.5977880184331797,unfair,True,unfair,unfair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,49,93,0.6153700189753321,unfair,True,unfair,unfair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,50,93,0.6094470046082949,unfair,True,unfair,unfair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,51,93,0.8418114143920595,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,52,93,0.8560794044665012,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,53,93,0.8739362754799129,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,54,93,0.8903225806451612,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,55,93,0.6907675194660735,insufficient,True,insufficient,unfair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,56,93,0.5850691244239632,unfair,True,unfair,unfair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,57,93,0.7373837324361765,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,58,93,0.7847394540942928,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,59,93,0.750562640660165,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,60,93,0.5368121442125238,unfair,True,unfair,unfair,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+3,credit,61,93,0.7330500289743095,insufficient,True,insufficient,insufficient,unfair,0.0,False,False,True,,,,S2,20% flipped,0.2,
+4,adult,42,4409,0.5164349432617789,unfair,True,unfair,insufficient,unfair,0.0,False,False,True,0.9986642701562706,0.8454,0.8412,S2,30% flipped (FR-37 target),0.3,
+4,adult,43,4408,0.5775739120226415,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9539048336344017,0.8459,0.8442,S2,30% flipped (FR-37 target),0.3,
+4,adult,44,4408,0.5503267154195854,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9952408910093588,0.8415,0.8398,S2,30% flipped (FR-37 target),0.3,
+4,adult,45,4408,0.555826362055066,unfair,True,unfair,insufficient,unfair,0.0,False,False,True,0.9423185436621109,0.8473,0.8417,S2,30% flipped (FR-37 target),0.3,
+4,adult,46,4409,0.6108445963766663,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9719349120678851,0.8441,0.8375,S2,30% flipped (FR-37 target),0.3,
+4,adult,47,4409,0.6178026176165635,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9640121388784342,0.8471,0.8408,S2,30% flipped (FR-37 target),0.3,
+4,adult,48,4409,0.5690405220642516,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9951729275918405,0.8417,0.8362,S2,30% flipped (FR-37 target),0.3,
+4,adult,49,4409,0.5932962087570423,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9665351077866638,0.8488,0.8426,S2,30% flipped (FR-37 target),0.3,
+4,adult,50,4409,0.537048743194658,unfair,True,unfair,insufficient,unfair,0.0,False,False,True,0.9603865017059435,0.8423,0.8404,S2,30% flipped (FR-37 target),0.3,
+4,adult,51,4408,0.5546751380540937,unfair,True,unfair,insufficient,unfair,0.0,False,False,True,0.9466391713085363,0.8462,0.842,S2,30% flipped (FR-37 target),0.3,
+4,adult,52,4409,0.5651229017824704,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9757905922584014,0.8469,0.8418,S2,30% flipped (FR-37 target),0.3,
+4,adult,53,4408,0.5550162850525827,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9842930904182132,0.8492,0.8452,S2,30% flipped (FR-37 target),0.3,
+4,adult,54,4409,0.590472532718153,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9587641619482367,0.846,0.8412,S2,30% flipped (FR-37 target),0.3,
+4,adult,55,4408,0.5500436162058888,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9722295920348283,0.844,0.8398,S2,30% flipped (FR-37 target),0.3,
+4,adult,56,4409,0.5818743186590478,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9229471237841652,0.8436,0.8382,S2,30% flipped (FR-37 target),0.3,
+4,adult,57,4409,0.5218423841822573,unfair,True,unfair,insufficient,unfair,0.0,False,False,True,0.9939813575080615,0.8423,0.8387,S2,30% flipped (FR-37 target),0.3,
+4,adult,58,4409,0.5385552292381542,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9802079584144046,0.8451,0.8393,S2,30% flipped (FR-37 target),0.3,
+4,adult,59,4408,0.5415938978310672,unfair,True,unfair,insufficient,unfair,0.0,False,False,True,0.9841678406058414,0.8432,0.8385,S2,30% flipped (FR-37 target),0.3,
+4,adult,60,4409,0.5684735767747788,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9878325244822812,0.8448,0.8428,S2,30% flipped (FR-37 target),0.3,
+4,adult,61,4408,0.5790626580583738,unfair,True,unfair,fair,unfair,0.0,False,False,True,0.9883184482111989,0.8429,0.8402,S2,30% flipped (FR-37 target),0.3,
+4,credit,42,93,0.6470367591897974,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.9876094851527452,0.7167,0.6967,S2,30% flipped (FR-37 target),0.3,
+4,credit,43,93,0.6462018730489074,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.9828236279849184,0.7133,0.7133,S2,30% flipped (FR-37 target),0.3,
+4,credit,44,93,0.7816820276497696,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,0.8985507246376812,0.72,0.7033,S2,30% flipped (FR-37 target),0.3,
+4,credit,45,93,0.6070381231671554,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.8930704898446834,0.73,0.7,S2,30% flipped (FR-37 target),0.3,
+4,credit,46,93,0.5844296269598126,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.903415559772296,0.69,0.6867,S2,30% flipped (FR-37 target),0.3,
+4,credit,47,93,0.5564516129032259,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.9452054794520547,0.6833,0.6633,S2,30% flipped (FR-37 target),0.3,
+4,credit,48,93,0.48270501360279827,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.874972191323693,0.7033,0.7167,S2,30% flipped (FR-37 target),0.3,
+4,credit,49,93,0.6609970674486804,insufficient,True,insufficient,unfair,unfair,0.0,False,False,True,0.9734299516908212,0.7033,0.6767,S2,30% flipped (FR-37 target),0.3,
+4,credit,50,93,0.5944700460829493,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.8585253456221199,0.6867,0.6733,S2,30% flipped (FR-37 target),0.3,
+4,credit,51,93,0.5260997067448681,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.937181663837012,0.7,0.6833,S2,30% flipped (FR-37 target),0.3,
+4,credit,52,93,0.6058408093147548,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.8824203092193167,0.71,0.7,S2,30% flipped (FR-37 target),0.3,
+4,credit,53,93,0.6594982078853047,insufficient,True,insufficient,unfair,unfair,0.0,False,False,True,0.9232974910394265,0.6733,0.6833,S2,30% flipped (FR-37 target),0.3,
+4,credit,54,93,0.809384164222874,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,True,0.8464608275572358,0.6667,0.6367,S2,30% flipped (FR-37 target),0.3,
+4,credit,55,93,0.6889400921658985,insufficient,True,insufficient,unfair,unfair,0.0,False,False,True,0.9977753058954394,0.7467,0.74,S2,30% flipped (FR-37 target),0.3,
+4,credit,56,93,0.6130963878694224,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.9859098228663445,0.7467,0.73,S2,30% flipped (FR-37 target),0.3,
+4,credit,57,93,0.641796952305561,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.9353765740080779,0.7433,0.7167,S2,30% flipped (FR-37 target),0.3,
+4,credit,58,93,0.6019476567255021,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.9441293845830708,0.67,0.6767,S2,30% flipped (FR-37 target),0.3,
+4,credit,59,93,0.6546489563567363,unfair,True,unfair,unfair,unfair,0.0,False,False,True,0.9354774667460791,0.7267,0.7033,S2,30% flipped (FR-37 target),0.3,
+4,credit,60,93,0.6594982078853047,unfair,True,unfair,unfair,insufficient,0.0,False,False,True,0.9923977809739059,0.77,0.7333,S2,30% flipped (FR-37 target),0.3,
+4,credit,61,93,0.6691074609143083,insufficient,True,insufficient,unfair,unfair,0.0,False,False,True,0.9662497518364106,0.6867,0.6933,S2,30% flipped (FR-37 target),0.3,
+5,adult,42,4409,0.8410689341457858,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,43,4409,0.8426477865523001,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,44,4409,0.9348857790614348,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,45,4409,0.8726270455155729,fair,False,fair,fair,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,46,4409,0.9119927632783988,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,47,4409,0.9337826689976455,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,48,4408,0.9088954770414326,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,49,4409,0.9289114495934259,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,50,4409,0.8750699626805768,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,51,4408,0.8597847174416421,insufficient,False,insufficient,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,52,4408,0.8524054757643285,insufficient,False,insufficient,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,53,4409,0.9537041217866686,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,54,4409,0.9013006063115113,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,55,4409,0.8958457846824965,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,56,4409,0.8014065717403379,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,57,4409,0.8722237261515423,insufficient,False,insufficient,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,58,4409,0.8523008735871755,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,59,4409,0.8745119409426882,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,60,4409,0.8973711083215835,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,adult,61,4409,0.8787312066597743,fair,False,fair,fair,fair,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,42,93,0.9859098228663445,fair,False,fair,insufficient,insufficient,0.0,False,False,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,43,93,0.9714061887974932,fair,False,fair,insufficient,insufficient,0.0,False,False,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,44,93,0.9799147900182593,fair,False,fair,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,45,93,0.9433881649220253,fair,False,fair,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,46,93,0.994824016563147,fair,False,fair,insufficient,insufficient,0.0,False,False,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,47,93,0.9746995572422519,fair,False,fair,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,48,93,0.8616024973985432,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,49,93,0.9297672519395673,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,50,93,0.8292220113851994,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,51,93,0.8929882171141588,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,52,93,0.9876094851527452,fair,False,fair,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,53,93,0.9131513647642681,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,54,93,0.9618289446825884,fair,False,fair,insufficient,insufficient,0.0,False,False,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,55,93,0.9351021187249475,fair,False,fair,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,56,93,0.8903225806451613,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,57,93,0.9297672519395673,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,58,93,0.9110305958132046,insufficient,False,insufficient,insufficient,insufficient,0.0,False,False,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,59,93,0.9225382003395585,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,60,93,0.9342891278375149,fair,False,fair,insufficient,insufficient,1.0,True,True,False,,,,S3,10% flipped via proxy,0.1,
+5,credit,61,93,0.9458428680396643,fair,False,fair,insufficient,insufficient,0.0,False,False,False,,,,S3,10% flipped via proxy,0.1,
+6,adult,42,4409,0.7669538899473752,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,43,4408,0.7449452824230749,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,44,4409,0.752350372124671,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,45,4409,0.7557665560583535,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,46,4408,0.8057587477639806,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,47,4408,0.7646352087114338,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,48,4408,0.775682968764925,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,49,4409,0.7814388926445686,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,50,4408,0.7240492468667602,unfair,True,unfair,fair,unfair,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,51,4408,0.8028472975440029,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,52,4409,0.729695151663102,unfair,True,unfair,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,53,4409,0.7991715160073136,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,54,4409,0.7358714544302329,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,55,4409,0.7450389058711628,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,56,4409,0.7368019312304398,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,57,4409,0.6863822897643308,unfair,True,unfair,fair,unfair,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,58,4409,0.739291370185776,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,59,4408,0.7989700571264404,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,60,4409,0.7592044791467396,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,adult,61,4409,0.7816704828783398,insufficient,False,insufficient,fair,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,42,93,0.7761035653650254,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,43,93,0.9051612903225806,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,44,93,0.8066681099805153,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,45,93,0.838290741516548,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,46,93,0.6816532258064516,insufficient,True,insufficient,unfair,unfair,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,47,93,0.9274193548387097,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,48,93,0.5432027649769585,unfair,True,unfair,unfair,unfair,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,49,93,0.7556750298685783,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,50,93,0.8527440301633851,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,51,93,0.763503375843961,insufficient,True,insufficient,insufficient,unfair,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,52,93,0.9012467840886602,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,53,93,0.9111488398415393,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,54,93,0.8278914240755311,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,55,93,0.8248576850094876,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,56,93,0.8117647058823529,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,57,93,0.8602810211755392,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,58,94,0.9690259082356347,fair,False,fair,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,59,93,0.815668202764977,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,60,93,0.6732377538829151,insufficient,True,insufficient,unfair,unfair,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+6,credit,61,93,0.9105571847507331,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,,,,S3,20% flipped via proxy,0.2,
+7,adult,42,4409,0.629466408233878,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.940858820508737,0.8391,0.8373,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,43,4409,0.6347441318390225,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9694125229262623,0.8398,0.8379,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,44,4409,0.6261890784891866,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9802410183357385,0.8439,0.8423,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,45,4409,0.6056681344063736,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9900778233035679,0.8387,0.838,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,46,4408,0.633909071334092,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9672578071218475,0.8364,0.8339,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,47,4409,0.5722924455372929,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9182280758010652,0.8398,0.8365,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,48,4408,0.6196986340624702,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9171853754300144,0.8415,0.8417,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,49,4409,0.6057731636499823,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.950280108868224,0.8397,0.8388,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,50,4409,0.6398082894029481,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.959068163906889,0.8395,0.837,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,51,4408,0.6771271634103561,unfair,True,unfair,fair,insufficient,1.0,True,True,False,0.974205310486564,0.8401,0.8378,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,52,4409,0.5807262025629255,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9643243189830318,0.8403,0.8373,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,53,4409,0.670967114154944,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9470100202056103,0.8358,0.8337,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,54,4409,0.6453172790871275,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9610734943636231,0.8415,0.8397,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,55,4409,0.6164007083674348,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9950692829252251,0.8432,0.8379,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,56,4409,0.6320576646488442,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9603233303781009,0.8412,0.8386,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,57,4408,0.5741491981049229,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9289731862943975,0.8434,0.8419,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,58,4409,0.5934614263033405,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9461591422914469,0.8424,0.8387,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,59,4409,0.6508812272253242,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.952381132371305,0.8424,0.8404,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,60,4408,0.6073209835577105,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9852521594390095,0.8459,0.8426,S3,30% flipped via proxy (FR-37 target),0.3,
+7,adult,61,4409,0.5872275877917509,unfair,True,unfair,fair,unfair,1.0,True,True,False,0.9705117037693941,0.843,0.8446,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,42,93,0.7233870967741934,insufficient,True,insufficient,unfair,insufficient,1.0,True,True,False,0.9556015642972165,0.7167,0.68,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,43,93,0.6982922201138521,insufficient,True,insufficient,unfair,insufficient,1.0,True,True,False,0.9464058928117858,0.6867,0.68,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,44,93,0.7323621227887617,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,0.8760869565217391,0.7233,0.6733,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,45,93,0.7371177209886887,insufficient,True,insufficient,insufficient,unfair,1.0,True,True,False,0.7675194660734148,0.6533,0.6267,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,46,93,0.756774193548387,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,0.8961038961038961,0.6633,0.66,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,47,93,0.7043691302572479,insufficient,True,insufficient,unfair,unfair,1.0,True,True,False,0.9274193548387099,0.7,0.6767,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,48,93,0.6921715184893784,insufficient,True,insufficient,unfair,unfair,1.0,True,True,False,0.793924955330554,0.6333,0.59,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,49,93,0.6570151574038088,unfair,True,unfair,unfair,unfair,1.0,True,True,False,0.9288798577597157,0.6767,0.68,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,50,93,0.45657568238213403,unfair,True,unfair,unfair,unfair,1.0,True,True,False,0.7028862478777589,0.6667,0.67,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,51,93,0.6892819979188345,insufficient,True,insufficient,unfair,unfair,1.0,True,True,False,0.9539170506912443,0.6833,0.6667,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,52,93,0.7626889239792466,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,0.9645161290322581,0.66,0.6567,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,53,93,0.7469149166486252,insufficient,True,insufficient,insufficient,unfair,1.0,True,True,False,0.8840082361015785,0.6433,0.6433,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,54,93,0.823837452869711,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,0.9387843391736967,0.6933,0.6733,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,55,93,0.7603686635944701,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,0.9400222965440357,0.6767,0.6667,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,56,93,0.5425403225806452,unfair,True,unfair,unfair,unfair,1.0,True,True,False,0.9698156682027649,0.7333,0.6867,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,57,93,0.5279156327543424,unfair,True,unfair,unfair,unfair,1.0,True,True,False,0.851043643263757,0.72,0.69,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,58,93,0.7467221644120707,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,0.879567258624209,0.6733,0.6433,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,59,93,0.671941570298235,insufficient,True,insufficient,unfair,unfair,1.0,True,True,False,0.9744845886915697,0.6767,0.6367,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,60,93,0.592670356938347,unfair,True,unfair,unfair,unfair,1.0,True,True,False,0.9320564516129033,0.6933,0.6633,S3,30% flipped via proxy (FR-37 target),0.3,
+7,credit,61,93,0.7622624834290763,insufficient,False,insufficient,insufficient,insufficient,1.0,True,True,False,0.8378378378378378,0.7033,0.65,S3,30% flipped via proxy (FR-37 target),0.3,
+8,adult,42,30,0.822911051212938,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,43,30,0.8651911468812877,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,44,30,0.6849364923390472,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,45,30,0.8034210526315789,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,46,30,0.3371617890668139,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,47,30,0.9816720257234727,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,48,30,0.8364383561643834,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,49,30,0.4977717391304348,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,50,30,0.9681818181818181,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,51,30,0.8220247711362412,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,52,30,0.5467051782151684,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,53,30,0.5823779888634131,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,54,30,0.647450595043127,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,55,30,0.6691506849315068,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,56,30,0.16405158516926382,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,57,30,0.766049787094661,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,58,30,0.9968337154711212,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,59,30,0.6732083792723264,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,60,30,0.8415104740904078,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,adult,61,30,0.8988816620654158,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,42,30,0.9199999999999999,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,43,30,0.8427267847557702,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,44,30,0.9159420289855071,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,45,30,0.7997852925389157,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,46,30,0.8641975308641975,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,47,30,0.9903381642512077,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,48,30,0.7993902439024391,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,49,30,0.9981132075471699,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,50,30,0.8245283018867925,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,51,30,0.9981132075471699,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,52,30,0.9892879647132955,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,53,30,0.8862876254180602,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,54,30,0.7746126936531734,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,55,30,0.9197324414715718,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,56,30,0.9178743961352657,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,57,30,0.94875,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,58,30,0.9428571428571427,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,59,30,0.7971014492753623,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,60,30,0.8333333333333334,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+8,credit,61,30,0.9676829268292684,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,30 people in the test set,,30.0
+9,adult,42,60,0.9393030814583386,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,43,60,0.856300594263254,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,44,60,0.7159784975241326,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,45,60,0.949119170984456,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,46,60,0.5929800221975583,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,47,60,0.8140626705972268,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,48,60,0.9135745375408052,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,49,60,0.9076486486486486,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,50,60,0.9408148353448059,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,51,60,0.8215823466092572,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,52,60,0.9913746042144339,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,53,60,0.5201022146507666,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,54,60,0.5952924791086351,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,55,60,0.94031091738265,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,56,60,0.6597514856834144,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,57,60,0.6516542155816435,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,58,60,0.7952833278742221,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,59,60,0.8637873754152824,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,60,60,0.5738721804511279,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,adult,61,60,0.8358991156239765,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,42,60,0.9118357487922705,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,43,60,0.8695652173913043,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,44,60,0.9739130434782609,fair,False,fair,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,45,60,0.9480676328502415,fair,False,fair,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,46,60,0.9703843730308758,fair,False,fair,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,47,60,0.8695652173913043,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,48,60,0.7481927710843373,insufficient,True,insufficient,insufficient,unfair,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,49,60,0.9466463414634146,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,50,60,0.8757323465926612,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,51,60,0.9759868421052631,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,52,60,0.9796296296296296,fair,False,fair,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,53,60,0.8803005904455179,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,54,60,0.8866155157715261,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,55,60,0.8271929824561404,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,56,60,0.9797101449275362,fair,False,fair,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,57,60,0.9825949367088608,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,58,60,0.9892879647132955,fair,False,fair,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,59,60,0.998389694041868,fair,False,fair,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,60,60,0.9144578313253011,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+9,credit,61,60,0.9857142857142855,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,60 people in the test set,,60.0
+10,adult,42,120,0.8586402133732628,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,43,120,0.8715167837342747,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,44,120,0.6342647417000512,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,45,120,0.9171760710553815,insufficient,False,insufficient,fair,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,46,120,0.9571837513631408,insufficient,False,insufficient,fair,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,47,120,0.8511695675254413,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,48,120,0.8341530054644808,insufficient,False,insufficient,fair,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,49,120,0.9032544378698225,insufficient,False,insufficient,fair,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,50,120,0.8787609377193393,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,51,120,0.9613773274917854,insufficient,False,insufficient,fair,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,52,120,0.5899035734543392,unfair,True,unfair,insufficient,unfair,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,53,120,0.9578722190530519,insufficient,False,insufficient,fair,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,54,120,0.757359426681367,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,55,120,0.6916444562899787,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,56,120,0.9483736047771423,insufficient,False,insufficient,fair,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,57,120,0.6867561960912764,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,58,120,0.8537472035794182,insufficient,False,insufficient,fair,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,59,120,0.9821983914209116,insufficient,False,insufficient,fair,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,60,120,0.9287334070796459,insufficient,False,insufficient,fair,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,adult,61,120,0.8152742410954851,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,42,93,0.9093233674272228,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,43,93,0.9744845886915697,fair,False,fair,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,44,93,0.9584541062801932,fair,False,fair,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,45,93,0.8597244587582752,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,46,93,0.9043854696028608,fair,False,fair,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,47,93,0.9103737604881769,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,48,93,0.8033975949608704,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,49,93,0.9329727641491211,fair,False,fair,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,50,93,0.9939135727328059,fair,False,fair,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,51,93,0.8734177215189873,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,52,93,0.900921658986175,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,53,93,0.9662497518364106,fair,False,fair,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,54,93,0.8098779557589626,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,55,93,0.976425120772947,fair,False,fair,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,56,93,0.8411477869467368,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,57,93,0.8768328445747802,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,58,93,0.9746995572422519,fair,False,fair,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,59,93,0.9755077658303464,fair,False,fair,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,60,93,0.881650607457059,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+10,credit,61,93,0.9477863807822117,fair,False,fair,insufficient,insufficient,,,,,,,,S4,120 people in the test set,,120.0
+11,adult,42,120,0.7851515971846237,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,43,120,0.8405837004405285,insufficient,False,insufficient,fair,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,44,120,0.7370439914163089,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,45,120,0.8279054752066115,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,46,120,0.7125343218012081,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,47,120,0.8476070861977789,insufficient,False,insufficient,fair,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,48,120,0.4966919739696313,unfair,True,unfair,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,49,120,0.810244161358811,insufficient,False,insufficient,fair,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,50,120,0.764457037427517,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,51,120,0.583588203167668,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,52,120,0.9946500709684464,insufficient,False,insufficient,fair,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,53,120,0.9801647124511447,insufficient,False,insufficient,fair,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,54,120,0.42308758314855877,unfair,True,unfair,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,55,120,0.49294940796555436,unfair,True,unfair,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,56,120,0.8193773483628556,insufficient,False,insufficient,fair,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,57,120,0.7017441860465116,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,58,120,0.5035184167124794,unfair,True,unfair,insufficient,unfair,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,59,120,0.6191860465116279,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,60,120,0.7515590809628008,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,adult,61,120,0.8013123359580052,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,42,93,0.8381123058542412,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,43,93,0.7724857685009487,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,44,93,0.815668202764977,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,45,93,0.8581422464049748,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,46,93,0.8214285714285713,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,47,93,0.8606451612903225,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,48,93,0.5977880184331797,unfair,True,unfair,unfair,unfair,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,49,93,0.6153700189753321,unfair,True,unfair,unfair,unfair,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,50,93,0.6094470046082949,unfair,True,unfair,unfair,unfair,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,51,93,0.8418114143920595,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,52,93,0.8560794044665012,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,53,93,0.8739362754799129,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,54,93,0.8903225806451612,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,55,93,0.6907675194660735,insufficient,True,insufficient,unfair,unfair,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,56,93,0.5850691244239632,unfair,True,unfair,unfair,unfair,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,57,93,0.7373837324361765,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,58,93,0.7847394540942928,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,59,93,0.750562640660165,insufficient,False,insufficient,insufficient,insufficient,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,60,93,0.5368121442125238,unfair,True,unfair,unfair,unfair,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0
+11,credit,61,93,0.7330500289743095,insufficient,True,insufficient,insufficient,unfair,,,,,,,,S5,"S2 at 20%, 120 people in the test set",0.2,120.0

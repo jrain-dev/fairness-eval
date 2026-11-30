@@ -1,0 +1,19 @@
+configuration,metric,value,ci_low,ci_high,threshold,verdict,smallest_group
+Adult · by sex · logistic regression,disparate_impact,0.2968505075453528,0.26564089358185017,0.32653734645160626,0.8,unfair,4409
+Adult · by sex · logistic regression,demographic_parity,0.19018358733458846,0.17839461917791988,0.20166770841531975,0.1,unfair,4409
+Adult · by sex · logistic regression,equalized_odds,0.10143444766651177,0.08067272874621184,0.14872641939831868,0.1,insufficient,4409
+Adult · by sex · random forest,disparate_impact,0.2538581905191677,0.22217859173648286,0.28621380190948575,0.8,unfair,4409
+Adult · by sex · random forest,demographic_parity,0.16465959783367135,0.15383537321737276,0.1751883933382704,0.1,unfair,4409
+Adult · by sex · random forest,equalized_odds,0.13624114454529096,0.09393172479702772,0.18094537711816416,0.1,insufficient,4409
+"Adult · by sex · logistic regression, sex removed",disparate_impact,0.3091046022528438,0.274719671437818,0.3397693684888503,0.8,unfair,4409
+"Adult · by sex · logistic regression, sex removed",demographic_parity,0.1845304807697689,0.17196978564017462,0.19684621781342151,0.1,unfair,4409
+"Adult · by sex · logistic regression, sex removed",equalized_odds,0.08293709576940535,0.07591982628991475,0.1254360525381811,0.1,insufficient,4409
+Adult · by race · logistic regression,disparate_impact,0.14903754526396035,0.03384109399342219,0.26040571994928646,0.8,unfair,106
+Adult · by race · logistic regression,demographic_parity,0.21546108188968782,0.1719175830857836,0.2719357718477054,0.1,unfair,106
+Adult · by race · logistic regression,equalized_odds,0.42535392535392536,0.23963032020290084,0.6477946556947725,0.1,unfair,106
+Credit · by sex · logistic regression,disparate_impact,0.9196445818041337,0.7863627583542592,0.9968335642192756,0.8,insufficient,93
+Credit · by sex · logistic regression,demographic_parity,0.06482780115318687,0.0024933769674303496,0.1761337073398784,0.1,insufficient,93
+Credit · by sex · logistic regression,equalized_odds,0.11164274322169054,0.01932910096808337,0.32515847115910324,0.1,insufficient,93
+Credit · by age group · logistic regression,disparate_impact,0.8815426997245178,0.6862032085561497,0.9940612151667427,0.8,insufficient,44
+Credit · by age group · logistic regression,demographic_parity,0.09161931818181823,0.004616477272727293,0.24438032670454535,0.1,insufficient,44
+Credit · by age group · logistic regression,equalized_odds,0.061872909698996614,0.025353549659564198,0.30818725008742187,0.1,insufficient,44

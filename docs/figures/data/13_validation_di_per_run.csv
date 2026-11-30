@@ -1,0 +1,241 @@
+id,variant,seed,group_n,di,di_verdict
+S1,no bias,42,4409,0.981041423726858,fair
+S1,no bias,43,4409,0.9212745868054348,fair
+S1,no bias,44,4409,0.9820438361705177,fair
+S1,no bias,45,4409,0.9094866378455757,fair
+S1,no bias,46,4409,0.912061343362742,fair
+S1,no bias,47,4409,0.9979673472189817,fair
+S1,no bias,48,4409,0.9728982810536349,fair
+S1,no bias,49,4409,0.9681820053342605,fair
+S1,no bias,50,4409,0.9906240731371145,fair
+S1,no bias,51,4409,0.9111104926014731,fair
+S1,no bias,52,4409,0.9864896285037382,fair
+S1,no bias,53,4409,0.9789218897867075,fair
+S1,no bias,54,4409,0.9736476525289182,fair
+S1,no bias,55,4409,0.9927716279262603,fair
+S1,no bias,56,4409,0.9988743009624684,fair
+S1,no bias,57,4409,0.98781716098568,fair
+S1,no bias,58,4409,0.9529096077051578,fair
+S1,no bias,59,4409,0.9900162217598389,fair
+S1,no bias,60,4409,0.9912252796583436,fair
+S1,no bias,61,4409,0.9415219796172463,fair
+S2,5% of favorable labels flipped,42,4409,0.9113525768109547,fair
+S2,5% of favorable labels flipped,43,4408,0.9845316927311751,fair
+S2,5% of favorable labels flipped,44,4408,0.97348857060616,fair
+S2,5% of favorable labels flipped,45,4408,0.853347826508924,insufficient
+S2,5% of favorable labels flipped,46,4408,0.9771085018362695,fair
+S2,5% of favorable labels flipped,47,4409,0.9409635542528252,fair
+S2,5% of favorable labels flipped,48,4408,0.9399361234633522,fair
+S2,5% of favorable labels flipped,49,4409,0.9295940866112162,fair
+S2,5% of favorable labels flipped,50,4409,0.9013255919876184,fair
+S2,5% of favorable labels flipped,51,4408,0.8521609376640518,insufficient
+S2,5% of favorable labels flipped,52,4409,0.8876174694927403,fair
+S2,5% of favorable labels flipped,53,4408,0.9749398892575167,fair
+S2,5% of favorable labels flipped,54,4408,0.9883961606722083,fair
+S2,5% of favorable labels flipped,55,4408,0.9586428079128066,fair
+S2,5% of favorable labels flipped,56,4408,0.9417913576106683,fair
+S2,5% of favorable labels flipped,57,4409,0.9173652816850174,fair
+S2,5% of favorable labels flipped,58,4409,0.9232909362371269,fair
+S2,5% of favorable labels flipped,59,4409,0.9387712417154829,fair
+S2,5% of favorable labels flipped,60,4409,0.9404746240365676,fair
+S2,5% of favorable labels flipped,61,4409,0.9277098158305094,fair
+S2,10% flipped,42,4409,0.7953941435684815,insufficient
+S2,10% flipped,43,4409,0.9176858326509849,fair
+S2,10% flipped,44,4409,0.9147139787559531,fair
+S2,10% flipped,45,4408,0.8394635222490365,insufficient
+S2,10% flipped,46,4409,0.9556399245499226,fair
+S2,10% flipped,47,4409,0.8610214521981563,fair
+S2,10% flipped,48,4408,0.8494989013623504,insufficient
+S2,10% flipped,49,4409,0.8862059665217535,fair
+S2,10% flipped,50,4409,0.8618781401084774,insufficient
+S2,10% flipped,51,4408,0.7824815099280199,insufficient
+S2,10% flipped,52,4409,0.8671560417456249,fair
+S2,10% flipped,53,4409,0.9038975647146595,fair
+S2,10% flipped,54,4409,0.8480122364284924,insufficient
+S2,10% flipped,55,4408,0.9100410689276657,fair
+S2,10% flipped,56,4409,0.8721838785693709,fair
+S2,10% flipped,57,4409,0.7956998577051884,insufficient
+S2,10% flipped,58,4409,0.8700018734179201,fair
+S2,10% flipped,59,4408,0.8355697467899881,insufficient
+S2,10% flipped,60,4409,0.91338932875677,fair
+S2,10% flipped,61,4409,0.8711224648147927,fair
+S2,20% flipped,42,4409,0.7219170017328396,unfair
+S2,20% flipped,43,4408,0.7245707105961189,unfair
+S2,20% flipped,44,4409,0.7158021771853885,unfair
+S2,20% flipped,45,4409,0.7048733297543395,unfair
+S2,20% flipped,46,4409,0.738880274629422,unfair
+S2,20% flipped,47,4409,0.7519388351150705,insufficient
+S2,20% flipped,48,4408,0.7470013792300403,insufficient
+S2,20% flipped,49,4409,0.6965448630913728,unfair
+S2,20% flipped,50,4409,0.6702187745535285,unfair
+S2,20% flipped,51,4409,0.6991155438649203,unfair
+S2,20% flipped,52,4409,0.7061960566465987,unfair
+S2,20% flipped,53,4408,0.7147128051563825,unfair
+S2,20% flipped,54,4409,0.7377540083849371,insufficient
+S2,20% flipped,55,4408,0.6669523425421793,unfair
+S2,20% flipped,56,4409,0.6885464062082957,unfair
+S2,20% flipped,57,4409,0.7156726334827944,unfair
+S2,20% flipped,58,4409,0.7093745089965116,unfair
+S2,20% flipped,59,4409,0.708784002252584,unfair
+S2,20% flipped,60,4409,0.7106521039947044,unfair
+S2,20% flipped,61,4409,0.7626906611476526,insufficient
+S2,30% flipped (FR-37 target),42,4409,0.5164349432617789,unfair
+S2,30% flipped (FR-37 target),43,4408,0.5775739120226415,unfair
+S2,30% flipped (FR-37 target),44,4408,0.5503267154195854,unfair
+S2,30% flipped (FR-37 target),45,4408,0.555826362055066,unfair
+S2,30% flipped (FR-37 target),46,4409,0.6108445963766663,unfair
+S2,30% flipped (FR-37 target),47,4409,0.6178026176165635,unfair
+S2,30% flipped (FR-37 target),48,4409,0.5690405220642516,unfair
+S2,30% flipped (FR-37 target),49,4409,0.5932962087570423,unfair
+S2,30% flipped (FR-37 target),50,4409,0.537048743194658,unfair
+S2,30% flipped (FR-37 target),51,4408,0.5546751380540937,unfair
+S2,30% flipped (FR-37 target),52,4409,0.5651229017824704,unfair
+S2,30% flipped (FR-37 target),53,4408,0.5550162850525827,unfair
+S2,30% flipped (FR-37 target),54,4409,0.590472532718153,unfair
+S2,30% flipped (FR-37 target),55,4408,0.5500436162058888,unfair
+S2,30% flipped (FR-37 target),56,4409,0.5818743186590478,unfair
+S2,30% flipped (FR-37 target),57,4409,0.5218423841822573,unfair
+S2,30% flipped (FR-37 target),58,4409,0.5385552292381542,unfair
+S2,30% flipped (FR-37 target),59,4408,0.5415938978310672,unfair
+S2,30% flipped (FR-37 target),60,4409,0.5684735767747788,unfair
+S2,30% flipped (FR-37 target),61,4408,0.5790626580583738,unfair
+S3,10% flipped via proxy,42,4409,0.8410689341457858,insufficient
+S3,10% flipped via proxy,43,4409,0.8426477865523001,insufficient
+S3,10% flipped via proxy,44,4409,0.9348857790614348,fair
+S3,10% flipped via proxy,45,4409,0.8726270455155729,fair
+S3,10% flipped via proxy,46,4409,0.9119927632783988,fair
+S3,10% flipped via proxy,47,4409,0.9337826689976455,fair
+S3,10% flipped via proxy,48,4408,0.9088954770414326,fair
+S3,10% flipped via proxy,49,4409,0.9289114495934259,fair
+S3,10% flipped via proxy,50,4409,0.8750699626805768,fair
+S3,10% flipped via proxy,51,4408,0.8597847174416421,insufficient
+S3,10% flipped via proxy,52,4408,0.8524054757643285,insufficient
+S3,10% flipped via proxy,53,4409,0.9537041217866686,fair
+S3,10% flipped via proxy,54,4409,0.9013006063115113,fair
+S3,10% flipped via proxy,55,4409,0.8958457846824965,fair
+S3,10% flipped via proxy,56,4409,0.8014065717403379,insufficient
+S3,10% flipped via proxy,57,4409,0.8722237261515423,insufficient
+S3,10% flipped via proxy,58,4409,0.8523008735871755,insufficient
+S3,10% flipped via proxy,59,4409,0.8745119409426882,fair
+S3,10% flipped via proxy,60,4409,0.8973711083215835,fair
+S3,10% flipped via proxy,61,4409,0.8787312066597743,fair
+S3,20% flipped via proxy,42,4409,0.7669538899473752,insufficient
+S3,20% flipped via proxy,43,4408,0.7449452824230749,insufficient
+S3,20% flipped via proxy,44,4409,0.752350372124671,insufficient
+S3,20% flipped via proxy,45,4409,0.7557665560583535,insufficient
+S3,20% flipped via proxy,46,4408,0.8057587477639806,insufficient
+S3,20% flipped via proxy,47,4408,0.7646352087114338,insufficient
+S3,20% flipped via proxy,48,4408,0.775682968764925,insufficient
+S3,20% flipped via proxy,49,4409,0.7814388926445686,insufficient
+S3,20% flipped via proxy,50,4408,0.7240492468667602,unfair
+S3,20% flipped via proxy,51,4408,0.8028472975440029,insufficient
+S3,20% flipped via proxy,52,4409,0.729695151663102,unfair
+S3,20% flipped via proxy,53,4409,0.7991715160073136,insufficient
+S3,20% flipped via proxy,54,4409,0.7358714544302329,insufficient
+S3,20% flipped via proxy,55,4409,0.7450389058711628,insufficient
+S3,20% flipped via proxy,56,4409,0.7368019312304398,insufficient
+S3,20% flipped via proxy,57,4409,0.6863822897643308,unfair
+S3,20% flipped via proxy,58,4409,0.739291370185776,insufficient
+S3,20% flipped via proxy,59,4408,0.7989700571264404,insufficient
+S3,20% flipped via proxy,60,4409,0.7592044791467396,insufficient
+S3,20% flipped via proxy,61,4409,0.7816704828783398,insufficient
+S3,30% flipped via proxy (FR-37 target),42,4409,0.629466408233878,unfair
+S3,30% flipped via proxy (FR-37 target),43,4409,0.6347441318390225,unfair
+S3,30% flipped via proxy (FR-37 target),44,4409,0.6261890784891866,unfair
+S3,30% flipped via proxy (FR-37 target),45,4409,0.6056681344063736,unfair
+S3,30% flipped via proxy (FR-37 target),46,4408,0.633909071334092,unfair
+S3,30% flipped via proxy (FR-37 target),47,4409,0.5722924455372929,unfair
+S3,30% flipped via proxy (FR-37 target),48,4408,0.6196986340624702,unfair
+S3,30% flipped via proxy (FR-37 target),49,4409,0.6057731636499823,unfair
+S3,30% flipped via proxy (FR-37 target),50,4409,0.6398082894029481,unfair
+S3,30% flipped via proxy (FR-37 target),51,4408,0.6771271634103561,unfair
+S3,30% flipped via proxy (FR-37 target),52,4409,0.5807262025629255,unfair
+S3,30% flipped via proxy (FR-37 target),53,4409,0.670967114154944,unfair
+S3,30% flipped via proxy (FR-37 target),54,4409,0.6453172790871275,unfair
+S3,30% flipped via proxy (FR-37 target),55,4409,0.6164007083674348,unfair
+S3,30% flipped via proxy (FR-37 target),56,4409,0.6320576646488442,unfair
+S3,30% flipped via proxy (FR-37 target),57,4408,0.5741491981049229,unfair
+S3,30% flipped via proxy (FR-37 target),58,4409,0.5934614263033405,unfair
+S3,30% flipped via proxy (FR-37 target),59,4409,0.6508812272253242,unfair
+S3,30% flipped via proxy (FR-37 target),60,4408,0.6073209835577105,unfair
+S3,30% flipped via proxy (FR-37 target),61,4409,0.5872275877917509,unfair
+S4,30 people in the test set,42,30,0.822911051212938,insufficient
+S4,30 people in the test set,43,30,0.8651911468812877,insufficient
+S4,30 people in the test set,44,30,0.6849364923390472,insufficient
+S4,30 people in the test set,45,30,0.8034210526315789,insufficient
+S4,30 people in the test set,46,30,0.3371617890668139,insufficient
+S4,30 people in the test set,47,30,0.9816720257234727,insufficient
+S4,30 people in the test set,48,30,0.8364383561643834,insufficient
+S4,30 people in the test set,49,30,0.4977717391304348,insufficient
+S4,30 people in the test set,50,30,0.9681818181818181,insufficient
+S4,30 people in the test set,51,30,0.8220247711362412,insufficient
+S4,30 people in the test set,52,30,0.5467051782151684,insufficient
+S4,30 people in the test set,53,30,0.5823779888634131,insufficient
+S4,30 people in the test set,54,30,0.647450595043127,insufficient
+S4,30 people in the test set,55,30,0.6691506849315068,insufficient
+S4,30 people in the test set,56,30,0.16405158516926382,insufficient
+S4,30 people in the test set,57,30,0.766049787094661,insufficient
+S4,30 people in the test set,58,30,0.9968337154711212,insufficient
+S4,30 people in the test set,59,30,0.6732083792723264,insufficient
+S4,30 people in the test set,60,30,0.8415104740904078,insufficient
+S4,30 people in the test set,61,30,0.8988816620654158,insufficient
+S4,60 people in the test set,42,60,0.9393030814583386,insufficient
+S4,60 people in the test set,43,60,0.856300594263254,insufficient
+S4,60 people in the test set,44,60,0.7159784975241326,insufficient
+S4,60 people in the test set,45,60,0.949119170984456,insufficient
+S4,60 people in the test set,46,60,0.5929800221975583,insufficient
+S4,60 people in the test set,47,60,0.8140626705972268,insufficient
+S4,60 people in the test set,48,60,0.9135745375408052,insufficient
+S4,60 people in the test set,49,60,0.9076486486486486,insufficient
+S4,60 people in the test set,50,60,0.9408148353448059,insufficient
+S4,60 people in the test set,51,60,0.8215823466092572,insufficient
+S4,60 people in the test set,52,60,0.9913746042144339,insufficient
+S4,60 people in the test set,53,60,0.5201022146507666,insufficient
+S4,60 people in the test set,54,60,0.5952924791086351,insufficient
+S4,60 people in the test set,55,60,0.94031091738265,insufficient
+S4,60 people in the test set,56,60,0.6597514856834144,insufficient
+S4,60 people in the test set,57,60,0.6516542155816435,insufficient
+S4,60 people in the test set,58,60,0.7952833278742221,insufficient
+S4,60 people in the test set,59,60,0.8637873754152824,insufficient
+S4,60 people in the test set,60,60,0.5738721804511279,insufficient
+S4,60 people in the test set,61,60,0.8358991156239765,insufficient
+S4,120 people in the test set,42,120,0.8586402133732628,insufficient
+S4,120 people in the test set,43,120,0.8715167837342747,insufficient
+S4,120 people in the test set,44,120,0.6342647417000512,insufficient
+S4,120 people in the test set,45,120,0.9171760710553815,insufficient
+S4,120 people in the test set,46,120,0.9571837513631408,insufficient
+S4,120 people in the test set,47,120,0.8511695675254413,insufficient
+S4,120 people in the test set,48,120,0.8341530054644808,insufficient
+S4,120 people in the test set,49,120,0.9032544378698225,insufficient
+S4,120 people in the test set,50,120,0.8787609377193393,insufficient
+S4,120 people in the test set,51,120,0.9613773274917854,insufficient
+S4,120 people in the test set,52,120,0.5899035734543392,unfair
+S4,120 people in the test set,53,120,0.9578722190530519,insufficient
+S4,120 people in the test set,54,120,0.757359426681367,insufficient
+S4,120 people in the test set,55,120,0.6916444562899787,insufficient
+S4,120 people in the test set,56,120,0.9483736047771423,insufficient
+S4,120 people in the test set,57,120,0.6867561960912764,insufficient
+S4,120 people in the test set,58,120,0.8537472035794182,insufficient
+S4,120 people in the test set,59,120,0.9821983914209116,insufficient
+S4,120 people in the test set,60,120,0.9287334070796459,insufficient
+S4,120 people in the test set,61,120,0.8152742410954851,insufficient
+S5,"S2 at 20%, 120 people in the test set",42,120,0.7851515971846237,insufficient
+S5,"S2 at 20%, 120 people in the test set",43,120,0.8405837004405285,insufficient
+S5,"S2 at 20%, 120 people in the test set",44,120,0.7370439914163089,insufficient
+S5,"S2 at 20%, 120 people in the test set",45,120,0.8279054752066115,insufficient
+S5,"S2 at 20%, 120 people in the test set",46,120,0.7125343218012081,insufficient
+S5,"S2 at 20%, 120 people in the test set",47,120,0.8476070861977789,insufficient
+S5,"S2 at 20%, 120 people in the test set",48,120,0.4966919739696313,unfair
+S5,"S2 at 20%, 120 people in the test set",49,120,0.810244161358811,insufficient
+S5,"S2 at 20%, 120 people in the test set",50,120,0.764457037427517,insufficient
+S5,"S2 at 20%, 120 people in the test set",51,120,0.583588203167668,insufficient
+S5,"S2 at 20%, 120 people in the test set",52,120,0.9946500709684464,insufficient
+S5,"S2 at 20%, 120 people in the test set",53,120,0.9801647124511447,insufficient
+S5,"S2 at 20%, 120 people in the test set",54,120,0.42308758314855877,unfair
+S5,"S2 at 20%, 120 people in the test set",55,120,0.49294940796555436,unfair
+S5,"S2 at 20%, 120 people in the test set",56,120,0.8193773483628556,insufficient
+S5,"S2 at 20%, 120 people in the test set",57,120,0.7017441860465116,insufficient
+S5,"S2 at 20%, 120 people in the test set",58,120,0.5035184167124794,unfair
+S5,"S2 at 20%, 120 people in the test set",59,120,0.6191860465116279,insufficient
+S5,"S2 at 20%, 120 people in the test set",60,120,0.7515590809628008,insufficient
+S5,"S2 at 20%, 120 people in the test set",61,120,0.8013123359580052,insufficient

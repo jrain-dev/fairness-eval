@@ -1,0 +1,41 @@
+{
+  "name": "adult_logreg",
+  "dataset": "adult",
+  "model": "logreg",
+  "target": "income",
+  "sensitive_attrs": [
+    "sex",
+    "race"
+  ],
+  "features": [
+    "age",
+    "education-num",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week",
+    "workclass",
+    "education",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native-country"
+  ],
+  "excluded_features": [
+    "fnlwgt"
+  ],
+  "test_size": 0.3,
+  "stratified_on": [
+    "income",
+    "sex"
+  ],
+  "metrics": {
+    "accuracy": 0.8455,
+    "balanced_accuracy": 0.7663,
+    "f1": 0.6616,
+    "selection_rate": 0.2087,
+    "roc_auc": 0.9064
+  },
+  "seed": 42
+}

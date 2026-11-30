@@ -1,0 +1,48 @@
+{
+  "name": "credit_rf",
+  "dataset": "credit",
+  "model": "rf",
+  "target": "credit_risk",
+  "sensitive_attrs": [
+    "sex",
+    "age_group"
+  ],
+  "features": [
+    "duration_months",
+    "credit_amount",
+    "installment_rate",
+    "residence_since",
+    "existing_credits",
+    "people_liable",
+    "checking_status",
+    "credit_history",
+    "purpose",
+    "savings",
+    "employment_since",
+    "other_debtors",
+    "property",
+    "other_installment_plans",
+    "housing",
+    "job",
+    "telephone",
+    "foreign_worker",
+    "sex",
+    "age_group"
+  ],
+  "excluded_features": [
+    "age"
+  ],
+  "test_size": 0.3,
+  "stratified_on": [
+    "credit_risk",
+    "sex"
+  ],
+  "metrics": {
+    "accuracy": 0.74,
+    "balanced_accuracy": 0.5857,
+    "f1": 0.8395,
+    "selection_rate": 0.92,
+    "roc_auc": 0.7574
+  },
+  "seed": 42
+}

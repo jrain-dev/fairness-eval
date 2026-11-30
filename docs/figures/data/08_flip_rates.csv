@@ -1,0 +1,5 @@
+model,sex_in_model,flip_rate,flip_Male→Female,flip_Female→Male
+Logistic regression,Sex is an input,0.07658288494140193,0.0964184319720463,0.03538217282830574
+Logistic regression,Sex removed,0.0,0.0,0.0
+Random forest,Sex is an input,0.018795606987543304,0.02631578947368421,0.0031753232025402587
+Random forest,Sex removed,0.0,0.0,0.0

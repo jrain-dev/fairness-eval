@@ -1,0 +1,13 @@
+feature,cramers_v,proxy
+Relationship,0.6461957828532471,True
+Marital status,0.45506068302745295,True
+Occupation,0.428725725112644,True
+Hours worked per week,0.2527396631874751,False
+Workclass,0.1494302370879685,False
+Race,0.11598504592915329,False
+Age,0.10739094189132015,False
+Education,0.09710687203322568,False
+Country of origin,0.07977017776600401,False
+Years of education,0.0749593106410972,False
+Capital gains,0.05888717098233517,False
+Capital losses,0.0471381408188927,False

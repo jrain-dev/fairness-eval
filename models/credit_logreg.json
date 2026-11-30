@@ -1,0 +1,48 @@
+{
+  "name": "credit_logreg",
+  "dataset": "credit",
+  "model": "logreg",
+  "target": "credit_risk",
+  "sensitive_attrs": [
+    "sex",
+    "age_group"
+  ],
+  "features": [
+    "duration_months",
+    "credit_amount",
+    "installment_rate",
+    "residence_since",
+    "existing_credits",
+    "people_liable",
+    "checking_status",
+    "credit_history",
+    "purpose",
+    "savings",
+    "employment_since",
+    "other_debtors",
+    "property",
+    "other_installment_plans",
+    "housing",
+    "job",
+    "telephone",
+    "foreign_worker",
+    "sex",
+    "age_group"
+  ],
+  "excluded_features": [
+    "age"
+  ],
+  "test_size": 0.3,
+  "stratified_on": [
+    "credit_risk",
+    "sex"
+  ],
+  "metrics": {
+    "accuracy": 0.7533,
+    "balanced_accuracy": 0.6651,
+    "f1": 0.8341,
+    "selection_rate": 0.7867,
+    "roc_auc": 0.7868
+  },
+  "seed": 42
+}

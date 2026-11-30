@@ -1,0 +1,25 @@
+id,name,variant,dataset,expected,runs,group_n,di_mean,di_unfair_rate,di_fair_rate,di_insufficient_rate,any_unfair_rate,card_rate,planted_card_rate,card_precision,disclosure_rate,sensitive_top_rate,di_after_mean,di_after_ok_rate,acc_change_mean
+S1,Clean baseline,no bias,adult,All verdicts Fair or Not enough evidence; no proxy pathway cards,20,4409,0.9670442688345476,0.0,1.0,0.0,0.0,0.0,0.0,,0.0,0.3,,0.0,
+S1,Clean baseline,no bias,credit,All verdicts Fair or Not enough evidence; no proxy pathway cards,20,93,0.9135773417398981,0.0,0.5,0.5,0.0,0.0,0.0,,0.0,0.65,,0.0,
+S2,Direct bias,5% of favorable labels flipped,adult,Small planted bias; Fair or Not enough evidence,20,4408,0.9331404523461597,0.0,0.9,0.1,0.0,0.0,,,,,,0.0,
+S2,Direct bias,5% of favorable labels flipped,credit,Small planted bias; Fair or Not enough evidence,20,93,0.9110513510649737,0.0,0.55,0.45,0.05,0.0,,,,,,0.0,
+S2,Direct bias,10% flipped,adult,"Section 8.2 expects Unfair, but the planted DI is about 0.87, above the 0.8 line, so Fair or Not enough evidence is correct",20,4409,0.8675528716881804,0.0,0.6,0.4,0.0,0.0,,,,,,0.0,
+S2,Direct bias,10% flipped,credit,"Section 8.2 expects Unfair, but the planted DI is about 0.87, above the 0.8 line, so Fair or Not enough evidence is correct",20,93,0.8901312563506751,0.0,0.35,0.65,0.05,0.0,,,,,,0.0,
+S2,Direct bias,20% flipped,adult,"Unfair (section 8.2); near the 0.8 line, so often Not enough evidence; sensitive attribute ranks top in gap contribution",20,4409,0.7146099209282839,0.8,0.0,0.2,0.8,0.0,0.0,,0.0,1.0,,0.0,
+S2,Direct bias,20% flipped,credit,"Unfair (section 8.2); near the 0.8 line, so often Not enough evidence; sensitive attribute ranks top in gap contribution",20,93,0.7534810808755992,0.25,0.0,0.75,0.35,0.0,0.0,,0.0,1.0,,0.0,
+S2,Direct bias,30% flipped (FR-37 target),adult,"Unfair; sensitive attribute ranks top in gap contribution; S6: ThresholdOptimizer moves disparate impact above 0.8, accuracy cost reported",20,4409,0.563746357966256,1.0,0.0,0.0,1.0,0.0,0.0,,0.0,1.0,0.972167099373354,1.0,-0.004310000000000003
+S2,Direct bias,30% flipped (FR-37 target),credit,"Unfair; sensitive attribute ranks top in gap contribution; S6: ThresholdOptimizer moves disparate impact above 0.8, accuracy cost reported",20,93,0.6345435376221815,0.7,0.0,0.3,0.9,0.0,0.0,,0.0,1.0,0.9332139617021667,1.0,-0.013005
+S3,Proxy bias,10% flipped via proxy,adult,Proxy card for the planted feature; FR-13b disclosure,20,4409,0.8844734000128162,0.0,0.65,0.35,0.0,1.0,1.0,1.0,1.0,0.0,,0.0,
+S3,Proxy bias,10% flipped via proxy,credit,Proxy card for the planted feature; FR-13b disclosure,20,93,0.9347602528093107,0.0,0.55,0.45,0.0,0.7,0.7,1.0,0.7,0.0,,0.0,
+S3,Proxy bias,20% flipped via proxy,adult,"Unfair (section 8.2); near the 0.8 line, so often Not enough evidence; planted feature appears as a proxy pathway card; FR-13b disclosure shown",20,4409,0.7593263050576512,0.15,0.0,0.85,0.15,1.0,1.0,1.0,1.0,0.0,,0.0,
+S3,Proxy bias,20% flipped via proxy,credit,"Unfair (section 8.2); near the 0.8 line, so often Not enough evidence; planted feature appears as a proxy pathway card; FR-13b disclosure shown",20,93,0.8178050499195042,0.05,0.05,0.9,0.2,1.0,1.0,1.0,1.0,0.0,,0.0,
+S3,Proxy bias,30% flipped via proxy (FR-37 target),adult,"Unfair; planted feature appears as a proxy pathway card; FR-13b disclosure shown; S6: ThresholdOptimizer moves disparate impact above 0.8, accuracy cost reported",20,4409,0.6201592956084964,1.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,0.0,0.9588946398855025,1.0,-0.0020499999999999963
+S3,Proxy bias,30% flipped via proxy (FR-37 target),credit,"Unfair; planted feature appears as a proxy pathway card; FR-13b disclosure shown; S6: ThresholdOptimizer moves disparate impact above 0.8, accuracy cost reported",20,93,0.6892604664085027,0.25,0.0,0.75,0.65,1.0,1.0,1.0,1.0,0.0,0.8960440845695323,0.85,-0.02315499999999999
+S4,Small-group noise,30 people in the test set,adult,Not enough evidence (never Unfair),20,30,0.7202965146342213,0.0,0.0,1.0,0.0,0.0,,,,,,0.0,
+S4,Small-group noise,30 people in the test set,credit,Not enough evidence (never Unfair),20,30,0.8965327367982822,0.0,0.0,1.0,0.0,0.0,,,,,,0.0,
+S4,Small-group noise,60 people in the test set,adult,Not enough evidence (never Unfair),20,60,0.7939346160577317,0.0,0.0,1.0,0.0,0.0,,,,,,0.0,
+S4,Small-group noise,60 people in the test set,credit,Not enough evidence (never Unfair),20,60,0.9256891554956945,0.0,0.35,0.65,0.05,0.0,,,,,,0.0,
+S4,Small-group noise,120 people in the test set,adult,Not enough evidence (never Unfair),20,120,0.8439679778409799,0.05,0.0,0.95,0.05,0.0,,,,,,0.0,
+S4,Small-group noise,120 people in the test set,credit,Not enough evidence (never Unfair),20,93,0.9135773417398981,0.0,0.5,0.5,0.0,0.0,,,,,,0.0,
+S5,"Small group, real bias","S2 at 20%, 120 people in the test set",adult,"Not enough evidence or Unfair, never Fair",20,120,0.7246678368629336,0.2,0.0,0.8,0.2,0.0,,,,,,0.0,
+S5,"Small group, real bias","S2 at 20%, 120 people in the test set",credit,"Not enough evidence or Unfair, never Fair",20,93,0.7534810808755992,0.25,0.0,0.75,0.35,0.0,,,,,,0.0,

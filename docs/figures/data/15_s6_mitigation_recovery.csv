@@ -1,0 +1,5 @@
+dataset,id,variant,di_before,di_after,accuracy_change,label
+adult,S2,30% flipped (FR-37 target),0.563746357966256,0.972167099373354,-0.004309999999999925,Adult · direct bias 30%
+adult,S3,30% flipped via proxy (FR-37 target),0.6201592956084964,0.9588946398855027,-0.0020499999999999963,Adult · proxy bias 30%
+credit,S2,30% flipped (FR-37 target),0.6345435376221815,0.9332139617021665,-0.013005000000000044,Credit · direct bias 30%
+credit,S3,30% flipped via proxy (FR-37 target),0.6892604664085028,0.8960440845695323,-0.023155000000000037,Credit · proxy bias 30%

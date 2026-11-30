@@ -1,0 +1,38 @@
+[
+  {
+    "misconception_id": "M1",
+    "wrong_belief": "A disparate impact of 0.8 means the model is 80% unfair.",
+    "micro_lesson": "Disparate impact is a ratio of rates, not a score of unfairness. A value of 0.8 means the lower group gets the favorable outcome 80% as often as the higher group. So 1.0 means equal rates, and lower values mean a bigger gap.",
+    "applies_to": ["disparate_impact"]
+  },
+  {
+    "misconception_id": "M2",
+    "wrong_belief": "Equal accuracy across groups means the model is fair.",
+    "micro_lesson": "Two groups can have the same overall accuracy but suffer different kinds of mistakes. One group might be wrongly turned down more often, while the other is wrongly approved more often. The mistake gap compares these error types directly.",
+    "applies_to": ["equalized_odds"]
+  },
+  {
+    "misconception_id": "M3",
+    "wrong_belief": "Removing the sensitive column makes the model fair.",
+    "micro_lesson": "Other features can carry the same information as the sensitive attribute. If a feature is closely linked to group membership, the model can treat groups differently through it without ever seeing the attribute. The proxy pathway cards show which features do this.",
+    "applies_to": ["proxy_pathway", "counterfactual"]
+  },
+  {
+    "misconception_id": "M4",
+    "wrong_belief": "A bigger gap always means more unfairness, whatever the group size.",
+    "micro_lesson": "A gap measured on a small group can be mostly chance. The plausible range shows how far the true gap could be from what we observed. If that range crosses the limit, the data cannot tell fair from unfair yet.",
+    "applies_to": ["demographic_parity", "disparate_impact", "equalized_odds"]
+  },
+  {
+    "misconception_id": "M5",
+    "wrong_belief": "Passing one fairness measure means passing all of them.",
+    "micro_lesson": "Each measure asks a different question: how often groups get the outcome, or how evenly mistakes fall. A model can pass one and fail another. Each measure needs its own check.",
+    "applies_to": ["all_metrics"]
+  },
+  {
+    "misconception_id": "M6",
+    "wrong_belief": "A mitigation that improves fairness has no cost.",
+    "micro_lesson": "Most fixes change some decisions the model was confident about, which usually costs some accuracy. The before-and-after table shows how much. Whether the trade is worth it is a judgment for people, not the tool.",
+    "applies_to": ["mitigation"]
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "name": "adult_rf",
+  "dataset": "adult",
+  "model": "rf",
+  "target": "income",
+  "sensitive_attrs": [
+    "sex",
+    "race"
+  ],
+  "features": [
+    "age",
+    "education-num",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week",
+    "workclass",
+    "education",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native-country"
+  ],
+  "excluded_features": [
+    "fnlwgt"
+  ],
+  "test_size": 0.3,
+  "stratified_on": [
+    "income",
+    "sex"
+  ],
+  "metrics": {
+    "accuracy": 0.8453,
+    "balanced_accuracy": 0.738,
+    "f1": 0.6272,
+    "selection_rate": 0.1672,
+    "roc_auc": 0.9065
+  },
+  "seed": 42
+}

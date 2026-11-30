@@ -1,0 +1,96 @@
+[
+  {
+    "check_id": "check_disparate_impact",
+    "metric_key": "disparate_impact",
+    "prompt": "Before you see the verdict: which group do you think is {fav} less often?",
+    "answer_builder": "less_often_group",
+    "options": [
+      {"id": "unprivileged", "text": "{Unpriv}"},
+      {"id": "privileged", "text": "{Priv}"},
+      {"id": "same", "text": "Neither: they are {fav} at about the same rate"}
+    ],
+    "misconception_map": {}
+  },
+  {
+    "check_id": "check_disparate_impact_meaning",
+    "metric_key": "disparate_impact",
+    "prompt": "The rate ratio (disparate impact) is {di}. Which sentence says what that means?",
+    "answer_builder": "ratio_reading",
+    "options": [
+      {"id": "ratio", "text": "For every 100 {priv} {fav}, about {di_per100} {unpriv} are"},
+      {"id": "score", "text": "The model is {di_pct} unfair"},
+      {"id": "rate", "text": "{di_pct} of {unpriv} are {fav}"}
+    ],
+    "misconception_map": {"score": "M1", "rate": "M1"}
+  },
+  {
+    "check_id": "check_demographic_parity",
+    "metric_key": "demographic_parity",
+    "prompt": "The rate gap looks like {dp_gap}, but it could plausibly be anywhere from {dp_lo} to {dp_hi}. The smallest group has {n} people, and the limit is {dp_threshold}. Which verdict do you expect?",
+    "answer_builder": "metric_verdict",
+    "options": [
+      {"id": "fair", "text": "Fair: the whole range is within the limit"},
+      {"id": "unfair", "text": "Unfair: the whole range is over the limit"},
+      {"id": "insufficient", "text": "Not enough evidence: the range crosses the limit"}
+    ],
+    "misconception_map": {"unfair": "M4", "fair": "M4"}
+  },
+  {
+    "check_id": "check_equalized_odds",
+    "metric_key": "equalized_odds",
+    "prompt": "Overall accuracy is {acc_priv} for {priv} and {acc_unpriv} for {unpriv}. Among people who truly deserved the favorable outcome, which group do you think the model wrongly turns down more often?",
+    "answer_builder": "more_false_rejections",
+    "options": [
+      {"id": "unprivileged", "text": "{Unpriv}"},
+      {"id": "privileged", "text": "{Priv}"},
+      {"id": "same", "text": "Neither: overall accuracy already shows how mistakes are spread"}
+    ],
+    "misconception_map": {"same": "M2"}
+  },
+  {
+    "check_id": "check_all_metrics",
+    "metric_key": "all_metrics",
+    "prompt": "You have now seen all three measures. Do they all give this model the same verdict?",
+    "answer_builder": "metrics_agree",
+    "options": [
+      {"id": "yes", "text": "Yes, they all agree"},
+      {"id": "no", "text": "No, at least two of them disagree"}
+    ],
+    "misconception_map": {"yes": "M5"}
+  },
+  {
+    "check_id": "check_pathway",
+    "metric_key": "proxy_pathway",
+    "per_pathway": true,
+    "prompt": "{Attr} {in_model_phrase}. Could the model still treat groups differently through {feature}?",
+    "answer_builder": "pathway_carries_bias",
+    "options": [
+      {"id": "yes", "text": "Yes: {feature} carries information about {attr}"},
+      {"id": "no_unseen", "text": "No: the model can't be biased by something it doesn't see"},
+      {"id": "no_unrelated", "text": "No: {feature} has nothing to do with {attr}"}
+    ],
+    "misconception_map": {"no_unseen": "M3", "no_unrelated": "M3"}
+  },
+  {
+    "check_id": "check_counterfactual",
+    "metric_key": "counterfactual",
+    "prompt": "{Attr} {in_model_phrase}. If we changed only each person's {attr} and asked the model again, would any decisions change?",
+    "answer_builder": "any_flips",
+    "options": [
+      {"id": "yes", "text": "Yes, for some people"},
+      {"id": "no", "text": "No, never"}
+    ],
+    "misconception_map": {}
+  },
+  {
+    "check_id": "check_mitigation",
+    "metric_key": "mitigation",
+    "prompt": "The fix ({method}) changes some of the model's decisions to close the gap. What do you expect happened to overall accuracy?",
+    "answer_builder": "accuracy_change",
+    "options": [
+      {"id": "down", "text": "It went down"},
+      {"id": "same_or_up", "text": "It stayed the same or went up"}
+    ],
+    "misconception_map": {"same_or_up": "M6"}
+  }
+]

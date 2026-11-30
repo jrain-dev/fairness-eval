@@ -1,0 +1,3 @@
+[browser]
+# NFR-10: the app stores and sends no data about its users.
+gatherUsageStats = false

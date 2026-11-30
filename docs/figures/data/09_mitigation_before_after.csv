@@ -1,0 +1,4 @@
+setting,disparate_impact,di_verdict,equalized_odds,eo_verdict,accuracy
+Original model,0.2968505075453528,unfair,0.10143444766651177,insufficient,0.8455
+Reweighing,0.5850038842376649,unfair,0.16026437690656425,unfair,0.8412
+Group thresholds,0.9855569919806692,fair,0.3256087405900986,unfair,0.8287

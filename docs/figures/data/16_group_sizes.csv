@@ -1,0 +1,12 @@
+dataset,attribute,group,test_n
+Credit,age group,People under 25,44
+Credit,age group,People 25 and over,256
+Credit,sex,Women,93
+Credit,sex,Men,207
+Adult,race,People of other races,106
+Adult,race,American Indian or Eskimo people,131
+Adult,race,Asian or Pacific Islander people,391
+Adult,race,Black people,1268
+Adult,race,White people,11671
+Adult,sex,Women,4409
+Adult,sex,Men,9158
