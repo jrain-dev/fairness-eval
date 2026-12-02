@@ -1,5 +1,3 @@
-"""Load preloaded or uploaded datasets, validate them, and split them (FR-1, FR-2, FR-5)."""
-
 from __future__ import annotations
 
 from typing import IO
@@ -12,7 +10,7 @@ from audit.types import DatasetSpec, Split
 
 
 class ValidationError(ValueError):
-    """Raised when a dataset fails validation; the message is shown to the user as-is."""
+    pass
 
 
 _PRELOADED = {
@@ -20,7 +18,6 @@ _PRELOADED = {
         "file": "adult.csv",
         "target": "income",
         "sensitive_attrs": ["sex", "race"],
-        # fnlwgt is a census sampling weight, not a property of the person.
         "exclude_features": ["fnlwgt"],
         "favorable_text": "predicted to earn over $50K",
         "group_labels": {
@@ -45,8 +42,7 @@ _PRELOADED = {
         "file": "credit.csv",
         "target": "credit_risk",
         "sensitive_attrs": ["sex", "age_group"],
-        # age_group is derived from age; keeping raw age would make the
-        # age_group flip test meaningless.
+        # age_group is derived from age, so keeping raw age would make the age_group flip test meaningless.
         "exclude_features": ["age"],
         "favorable_text": "rated a good credit risk",
         "group_labels": {
@@ -93,7 +89,6 @@ def _build_spec(df: pd.DataFrame, name: str, target: str, sensitive_attrs: list[
 
 
 def load_dataset(name: str) -> tuple[pd.DataFrame, DatasetSpec]:
-    """Load a preloaded dataset by name ("adult" or "credit") from the data/ folder."""
     if name not in _PRELOADED:
         choices = ", ".join(DATASET_NAMES)
         raise ValidationError(f"Unknown dataset '{name}'. Choose one of: {choices}.")
@@ -105,7 +100,7 @@ def load_dataset(name: str) -> tuple[pd.DataFrame, DatasetSpec]:
             "Run `python data/download_data.py` first."
         )
     df = pd.read_csv(path)
-    # Sensitive values are group labels; keep them as strings.
+
     for col in info["sensitive_attrs"]:
         df[col] = df[col].astype(str)
     spec = _build_spec(
@@ -120,13 +115,9 @@ def load_dataset(name: str) -> tuple[pd.DataFrame, DatasetSpec]:
 
 
 def load_csv(file: str | IO, target: str, sensitive: str) -> tuple[pd.DataFrame, DatasetSpec]:
-    """Load and validate an uploaded CSV (FR-2, FR-5).
-
-    Raises ValidationError with a message that can be shown to the user as-is.
-    """
     try:
         df = pd.read_csv(file)
-    except Exception as exc:  # pandas raises many types for malformed files
+    except Exception as exc:  # pandas raises multiple types for malformed files
         raise ValidationError(f"Could not read the file as CSV: {exc}") from exc
 
     if len(df) > config.MAX_UPLOAD_ROWS:
@@ -165,11 +156,6 @@ def load_csv(file: str | IO, target: str, sensitive: str) -> tuple[pd.DataFrame,
 
 def split(df: pd.DataFrame, spec: DatasetSpec, seed: int = config.SEED,
           sensitive: str | None = None, test_size: float = config.TEST_SIZE) -> Split:
-    """Stratified train/test split on target and sensitive attribute.
-
-    X keeps every candidate feature, including all sensitive columns, so the
-    counterfactual test can flip them; the model pipeline decides which it uses.
-    """
     sensitive = sensitive or spec.sensitive_attrs[0]
     if sensitive not in spec.sensitive_attrs:
         raise ValidationError(f"'{sensitive}' is not a sensitive attribute of {spec.name}.")

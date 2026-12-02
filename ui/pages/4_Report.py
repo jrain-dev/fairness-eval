@@ -1,5 +1,3 @@
-"""Page 4: export the audit report, gated on comprehension checks (FR-23, FR-27 to FR-29)."""
-
 from datetime import date
 
 import pandas as pd

@@ -1,9 +1,3 @@
-"""Deterministic plain-language findings, pathway text, and metric help (FR-20 to FR-22).
-
-All text comes from fixed templates keyed by (task_type, metric_key, verdict), so the
-same audit result always yields the same words (FR-21).
-"""
-
 from __future__ import annotations
 
 from audit.types import (
@@ -18,12 +12,10 @@ from audit.types import (
 
 
 def group_label(spec: DatasetSpec, group: str) -> str:
-    """Plain-language name for a group, e.g. 'Female' -> 'women'."""
     return spec.group_labels.get(group, f"people in group '{group}'")
 
 
 def feature_label(spec: DatasetSpec, feature: str) -> str:
-    """Plain-language name for a feature, e.g. 'hours-per-week' -> 'hours worked per week'."""
     return spec.feature_labels.get(feature, feature.replace("_", " ").replace("-", " "))
 
 
@@ -55,7 +47,6 @@ VERDICT_WORDS: dict[str, str] = {
 
 
 def metric_conflict(audit: AuditResult) -> str | None:
-    """FR-9: plain-language note when one metric looks fair and another unfair."""
     fair = [_METRIC_SHORT.get(m.key, m.name) for m in audit.metrics if m.verdict == "fair"]
     unfair = [_METRIC_SHORT.get(m.key, m.name) for m in audit.metrics if m.verdict == "unfair"]
     if not fair or not unfair:
@@ -201,7 +192,6 @@ def _fill(metric: FairnessMetric, audit: AuditResult, spec: DatasetSpec) -> dict
 
 
 def summarize_metric(metric: FairnessMetric, audit: AuditResult, spec: DatasetSpec) -> Finding:
-    """One finding for one metric."""
     key = (audit.task_type, metric.key, metric.verdict)
     if key not in _TEMPLATES:
         raise NotImplementedError(f"No summary template for {key}.")
@@ -217,13 +207,11 @@ def summarize_metric(metric: FairnessMetric, audit: AuditResult, spec: DatasetSp
 
 
 def summarize(audit: AuditResult, spec: DatasetSpec) -> list[Finding]:
-    """Findings for every metric, in the audit's metric order (FR-20, FR-21)."""
     return [summarize_metric(m, audit, spec) for m in audit.metrics]
 
 
 def summarize_pathway(p: ProxyPathway, spec: DatasetSpec, sensitive_attr: str = "",
                       privileged: str = "") -> Finding:
-    """Plain-language proxy pathway card (FR-13a), including the FR-13b disclosure."""
     feat = _cap(feature_label(spec, p.feature))
     attr = feature_label(spec, sensitive_attr) if sensitive_attr else "the sensitive attribute"
     strength = "very strongly" if p.association >= 0.5 else "strongly"
@@ -249,7 +237,6 @@ def summarize_pathway(p: ProxyPathway, spec: DatasetSpec, sensitive_attr: str = 
 
 
 def summarize_explanation(explanation: ExplanationResult, spec: DatasetSpec) -> list[Finding]:
-    """Pathway cards for every proxy pathway, in gap order."""
     return [
         summarize_pathway(p, spec, explanation.sensitive_attr, explanation.privileged)
         for p in explanation.pathways
@@ -257,7 +244,6 @@ def summarize_explanation(explanation: ExplanationResult, spec: DatasetSpec) -> 
 
 
 def removal_disclosure(explanation: ExplanationResult, spec: DatasetSpec) -> str | None:
-    """FR-13b: the prominent warning shown when dropping the attribute did not remove the bias."""
     if not explanation.bias_survives_removal:
         return None
     attr = feature_label(spec, explanation.sensitive_attr)
@@ -270,7 +256,6 @@ def removal_disclosure(explanation: ExplanationResult, spec: DatasetSpec) -> str
 
 def summarize_counterfactual(cf: CounterfactualResult, spec: DatasetSpec,
                              sensitive_attr: str) -> Finding:
-    """Plain-language flip-test result (FR-14)."""
     attr = feature_label(spec, sensitive_attr)
     if cf.flip_rate == 0:
         headline = f"Changing only {attr} never changes the decision."
@@ -288,7 +273,6 @@ def summarize_counterfactual(cf: CounterfactualResult, spec: DatasetSpec,
 
 
 def explain_metric(metric_key: str) -> str:
-    """The expandable 'What does this mean?' text for a metric (FR-22)."""
     if metric_key not in _METRIC_HELP:
         raise KeyError(f"No explanation for metric '{metric_key}'.")
     return _METRIC_HELP[metric_key]

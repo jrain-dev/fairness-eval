@@ -1,5 +1,3 @@
-"""Counterfactual flip test and single-individual explanations (FR-14, FR-15)."""
-
 from __future__ import annotations
 
 import numpy as np
@@ -12,12 +10,6 @@ from audit.types import CounterfactualResult
 
 def flip_rate(model: Pipeline, X: pd.DataFrame, sensitive_col: str,
               max_examples: int = 10) -> CounterfactualResult:
-    """Share of people whose prediction changes when only the sensitive attribute changes.
-
-    Each person is re-predicted with every other observed group value; they count as
-    flipped if any of those changes their prediction. `flips_by_direction["A→B"]` is
-    the share of group A whose prediction changes when set to B.
-    """
     groups = sorted(X[sensitive_col].astype(str).unique())
     original = model.predict(X)
     current = X[sensitive_col].astype(str).to_numpy()
@@ -45,10 +37,6 @@ def flip_rate(model: Pipeline, X: pd.DataFrame, sensitive_col: str,
 
 def explain_individual(model: Pipeline, X: pd.DataFrame, row_id: int, sensitive_col: str,
                        background: pd.DataFrame | None = None, top_n: int = 5) -> dict:
-    """Prediction, top SHAP features, and the prediction under each other group (FR-15).
-
-    `row_id` is an index label of X.
-    """
     row = X.loc[[row_id]]
     proba = float(model.predict_proba(row)[0, 1])
     values = compute_shap(model, row, background=background if background is not None else X,

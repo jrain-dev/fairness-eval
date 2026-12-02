@@ -1,5 +1,3 @@
-"""Page 3: can we fix it, and what does it cost? (FR-16 to FR-18)"""
-
 import pandas as pd
 import streamlit as st
 

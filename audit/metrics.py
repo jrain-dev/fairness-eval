@@ -1,34 +1,22 @@
-"""Per-group metrics and group fairness metrics (FR-6, FR-7).
-
-Fairness metrics live in a registry keyed by task type (section 10.1). Each metric is
-computed from per-group confusion counts, so the same definition serves both the
-point estimate and the vectorized bootstrap in `audit.uncertainty`.
-"""
-
 from __future__ import annotations
-
 import warnings
 from collections.abc import Callable
 from dataclasses import dataclass
-
 import numpy as np
 import pandas as pd
 
 import config
 from audit.types import AuditResult, FairnessMetric, GroupMetrics, Thresholds
 
-# Per-group counts: arrays whose last axis is the group axis.
 Counts = dict[str, np.ndarray]
 
 
 def encode_groups(sensitive) -> tuple[np.ndarray, list[str]]:
-    """Map group labels to integer codes; groups are sorted for deterministic output."""
     codes, groups = pd.factorize(pd.Series(sensitive).astype(str), sort=True)
     return codes.astype(np.int64), [str(g) for g in groups]
 
 
 def confusion_counts(y_true, y_pred, codes: np.ndarray, n_groups: int) -> Counts:
-    """Per-group counts needed by every binary metric."""
     yt = np.asarray(y_true).astype(bool)
     yp = np.asarray(y_pred).astype(bool)
     def count(mask):
@@ -48,7 +36,6 @@ def _div(a: np.ndarray, b: np.ndarray) -> np.ndarray:
 
 
 def rates(c: Counts) -> dict[str, np.ndarray]:
-    """Selection rate, accuracy, TPR, FPR, and precision per group."""
     return {
         "selection_rate": _div(c["sel"], c["n"]),
         "accuracy": _div(c["correct"], c["n"]),
@@ -82,11 +69,6 @@ def _di_ratio(c: Counts) -> np.ndarray:
 
 @dataclass(frozen=True)
 class MetricDef:
-    """A registered fairness metric.
-
-    Calling it as `metric(y_true, y_pred, sensitive)` returns the point value; the
-    bootstrap uses `from_counts` directly on resampled counts.
-    """
 
     key: str
     name: str
@@ -111,7 +93,6 @@ METRICS: dict[str, list[MetricDef]] = {
 
 
 def metrics_for(task_type: str) -> list[MetricDef]:
-    """Registered metrics for a task type (FR-31: unsupported types raise clearly)."""
     if task_type not in METRICS:
         raise NotImplementedError(
             f"Fairness metrics for '{task_type}' tasks are not implemented yet; "
@@ -121,7 +102,6 @@ def metrics_for(task_type: str) -> list[MetricDef]:
 
 
 def group_metrics(y_true, y_pred, sensitive) -> list[GroupMetrics]:
-    """Selection rate, accuracy, TPR, FPR, and precision for each group (FR-6)."""
     codes, groups = encode_groups(sensitive)
     c = confusion_counts(y_true, y_pred, codes, len(groups))
     r = rates(c)
@@ -132,7 +112,6 @@ def group_metrics(y_true, y_pred, sensitive) -> list[GroupMetrics]:
 
 
 def privileged_groups(per_group: list[GroupMetrics]) -> tuple[str, str]:
-    """(privileged, unprivileged): the groups with the highest and lowest selection rate."""
     ranked = sorted(per_group, key=lambda g: (g.values["selection_rate"], g.group))
     return ranked[-1].group, ranked[0].group
 
@@ -141,7 +120,6 @@ def fairness_metrics(y_true, y_pred, sensitive, thresholds: Thresholds | None = 
                      task_type: str = "binary", n_boot: int = config.N_BOOT,
                      seed: int = config.SEED, min_group_n: int = config.MIN_GROUP_N,
                      level: float = config.CI_LEVEL) -> AuditResult:
-    """Every registered metric with a bootstrap CI and three-state verdict (FR-7, FR-8, FR-10)."""
     from audit.uncertainty import bootstrap_counts, percentile_ci, small_group_warnings, verdict
 
     thresholds = thresholds or Thresholds()

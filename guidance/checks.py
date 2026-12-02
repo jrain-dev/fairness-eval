@@ -1,10 +1,3 @@
-"""Comprehension checks: load, select, render, compute answers, and grade (FR-24 to FR-26, FR-30).
-
-Questions and misconceptions live in JSON so they can be edited without code changes.
-Correct answers are never stored there: each check names an answer builder that
-computes the right option from the live audit, so checks stay valid for any dataset.
-"""
-
 from __future__ import annotations
 
 import json
@@ -32,7 +25,6 @@ MAX_LESSON_SENTENCES = 3
 
 @dataclass
 class CheckContext:
-    """Everything an answer builder or prompt may need."""
 
     audit: AuditResult
     explanation: ExplanationResult | None = None
@@ -43,7 +35,6 @@ class CheckContext:
 # --- loading ---------------------------------------------------------------------------
 
 def load_checks(path: Path = CHECKS_PATH) -> list[CheckItem]:
-    """Load check templates from JSON and validate their structure."""
     with open(path, encoding="utf-8") as f:
         raw = json.load(f)
     items = []
@@ -73,7 +64,6 @@ def _sentences(text: str) -> int:
 
 
 def load_misconceptions(path: Path = MISCONCEPTIONS_PATH) -> dict[str, Misconception]:
-    """Load the misconception library, keyed by id. Lessons must be at most 3 sentences."""
     with open(path, encoding="utf-8") as f:
         raw = json.load(f)
     out = {}
@@ -150,8 +140,6 @@ def checks_for(audit: AuditResult, explanation: ExplanationResult | None = None,
                counterfactual: CounterfactualResult | None = None,
                mitigation: MitigationResult | None = None,
                checks: list[CheckItem] | None = None) -> list[CheckItem]:
-    """The checks that apply to this audit: one or more per metric shown, one per proxy
-    pathway card, plus the flip-test and mitigation checks when those results exist."""
     checks = load_checks() if checks is None else checks
     metric_keys = {m.key for m in audit.metrics}
     out: list[CheckItem] = []
@@ -181,7 +169,6 @@ def _cap(text: str) -> str:
 
 
 def placeholders(check: CheckItem, ctx: CheckContext, spec: DatasetSpec) -> dict[str, str]:
-    """Values for every {placeholder} a prompt or option may use."""
     a = ctx.audit
     priv, unpriv = group_label(spec, a.privileged), group_label(spec, a.unprivileged)
     attr = feature_label(spec, a.sensitive_attr)
@@ -214,7 +201,6 @@ def placeholders(check: CheckItem, ctx: CheckContext, spec: DatasetSpec) -> dict
 
 @dataclass
 class RenderedCheck:
-    """A check with its placeholders filled in, ready to display."""
 
     check: CheckItem
     prompt: str
@@ -222,7 +208,6 @@ class RenderedCheck:
 
 
 def render_check(check: CheckItem, ctx: CheckContext, spec: DatasetSpec) -> RenderedCheck:
-    """Fill a check's prompt and options from the live audit."""
     values = _Blank(placeholders(check, ctx, spec))
     return RenderedCheck(
         check=check,
@@ -237,7 +222,6 @@ def correct_answer(check: CheckItem, audit: AuditResult,
                    explanation: ExplanationResult | None = None,
                    counterfactual: CounterfactualResult | None = None,
                    mitigation: MitigationResult | None = None) -> str:
-    """The id of the correct option, computed from the current audit."""
     ctx = CheckContext(audit, explanation, counterfactual, mitigation)
     answer = ANSWER_BUILDERS[check.answer_builder](check, ctx)
     if answer not in check.options:
@@ -251,7 +235,6 @@ def grade(check: CheckItem, answer: str, audit: AuditResult,
           mitigation: MitigationResult | None = None,
           misconceptions: dict[str, Misconception] | None = None,
           ) -> tuple[bool, Misconception | None]:
-    """(passed, misconception signalled by a wrong answer, if any) (FR-26)."""
     if answer == correct_answer(check, audit, explanation, counterfactual, mitigation):
         return True, None
     mid = check.misconception_map.get(answer)

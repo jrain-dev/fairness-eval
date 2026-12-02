@@ -1,10 +1,3 @@
-"""Build, train, and save baseline models with metadata (FR-3, FR-4).
-
-Run from the project root with either:
-    python models/train_models.py
-    python -m models.train_models
-"""
-
 from __future__ import annotations
 
 import json
@@ -50,11 +43,6 @@ def _classifier(model: str, seed: int):
 
 def build_pipeline(spec: DatasetSpec, model: str = "logreg", exclude: list[str] | None = None,
                    seed: int = config.SEED) -> Pipeline:
-    """One-hot encode categoricals, scale numerics, then classify.
-
-    Columns in `exclude` (e.g. the sensitive attribute) are dropped by the pipeline,
-    so callers can always pass the full feature frame.
-    """
     exclude = set(exclude or [])
     numeric = [c for c in spec.numeric if c not in exclude]
     categorical = [c for c in spec.categorical if c not in exclude]
@@ -70,14 +58,12 @@ def build_pipeline(spec: DatasetSpec, model: str = "logreg", exclude: list[str] 
 
 
 def model_features(pipeline: Pipeline) -> list[str]:
-    """Original (pre-encoding) feature columns a pipeline actually uses."""
     prep = pipeline.named_steps["prep"]
     specs = getattr(prep, "transformers_", prep.transformers)
     return [c for name, _, cols in specs if name != "remainder" for c in cols]
 
 
 def performance(y_true, y_pred, y_score=None) -> dict[str, float]:
-    """Overall performance numbers recorded in metadata and before/after tables."""
     out = {
         "accuracy": float(accuracy_score(y_true, y_pred)),
         "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
@@ -91,10 +77,6 @@ def performance(y_true, y_pred, y_score=None) -> dict[str, float]:
 
 def train_and_save(name: str, model: str, seed: int = config.SEED,
                    models_dir: Path = config.MODELS_DIR) -> Path:
-    """Train a baseline model on a preloaded dataset and save .joblib + metadata JSON.
-
-    Returns the path of the saved .joblib file.
-    """
     df, spec = load_dataset(name)
     sp = split(df, spec, seed=seed)
     pipe = build_pipeline(spec, model, seed=seed)
@@ -125,7 +107,6 @@ def train_and_save(name: str, model: str, seed: int = config.SEED,
 
 
 def load_model(path: Path) -> tuple[Pipeline, dict]:
-    """Load a saved pipeline and its metadata JSON."""
     path = Path(path)
     with open(path.with_suffix(".json")) as f:
         metadata = json.load(f)
@@ -133,7 +114,6 @@ def load_model(path: Path) -> tuple[Pipeline, dict]:
 
 
 def main() -> None:
-    """Train every baseline model on every preloaded dataset."""
     for name in DATASET_NAMES:
         for model in MODEL_TYPES:
             path = train_and_save(name, model)

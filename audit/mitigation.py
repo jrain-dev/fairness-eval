@@ -1,9 +1,3 @@
-"""Reweighing, ThresholdOptimizer, and the fairness-vs-accuracy trade-off (FR-16 to FR-18).
-
-Reweighing is implemented directly (Kamiran & Calders, 2012) to avoid AIF360's heavy
-dependencies.
-"""
-
 from __future__ import annotations
 
 import warnings
@@ -23,8 +17,6 @@ DEFAULT_TOL_GRID = [0.0, 0.025, 0.05, 0.1, 0.15, 0.2, 0.3]
 
 
 def reweighing_weights(y: pd.Series, sensitive: pd.Series) -> np.ndarray:
-    """Weights that make the label independent of group in the training data:
-    w(g, y) = P(g) * P(y) / P(g, y)."""
     s = pd.Series(np.asarray(sensitive).astype(str))
     y = pd.Series(np.asarray(y))
     p_g = s.value_counts(normalize=True)
@@ -42,7 +34,6 @@ def _audit(y_true, y_pred, sensitive, thresholds, n_boot, seed):
 def reweigh(spec: DatasetSpec, split: Split, model: str = "logreg",
             sensitive_in_model: bool = True, thresholds: Thresholds | None = None,
             n_boot: int = config.N_BOOT, seed: int = config.SEED) -> MitigationResult:
-    """Pre-processing mitigation: retrain with reweighing and compare with the unweighted model."""
     exclude = [] if sensitive_in_model else [split.sensitive]
     base = build_pipeline(spec, model, exclude=exclude, seed=seed).fit(split.X_train, split.y_train)
     weights = reweighing_weights(split.y_train, split.s_train)
@@ -61,30 +52,21 @@ def reweigh(spec: DatasetSpec, split: Split, model: str = "logreg",
 
 
 class RoundedScores(ClassifierMixin, BaseEstimator):
-    """Wraps a fitted model and rounds its scores to `decimals` places.
-
-    Fairlearn's threshold search scans every distinct score. Rounding to 0.001 caps that
-    at 1,001 candidate thresholds, which makes fitting about 3x faster on UCI Adult and
-    changes disparate impact by less than 0.01.
-    """
 
     def __init__(self, model: Pipeline | None = None, decimals: int = 3):
         self.model = model
         self.decimals = decimals
 
     def fit(self, X, y):
-        """No-op: the wrapped model is already fitted."""
         return self
 
     def __sklearn_is_fitted__(self) -> bool:
         return True
 
     def predict_proba(self, X) -> np.ndarray:
-        """Rounded class probabilities of the wrapped model."""
         return np.round(self.model.predict_proba(X), self.decimals)
 
     def predict(self, X) -> np.ndarray:
-        """Predictions of the wrapped model."""
         return self.model.predict(X)
 
 
@@ -103,7 +85,6 @@ def _fit_threshold_optimizer(model: Pipeline, split: Split, constraint: str,
 def threshold_optimize(model: Pipeline, split: Split, constraint: str = "demographic_parity",
                        tol: float | None = None, thresholds: Thresholds | None = None,
                        n_boot: int = config.N_BOOT, seed: int = config.SEED) -> MitigationResult:
-    """Post-processing mitigation: group-specific thresholds from Fairlearn's ThresholdOptimizer."""
     opt = _fit_threshold_optimizer(model, split, constraint, tol)
     y_before = model.predict(split.X_test)
     y_after = opt.predict(split.X_test, sensitive_features=split.s_test, random_state=seed)
@@ -118,12 +99,6 @@ def threshold_optimize(model: Pipeline, split: Split, constraint: str = "demogra
 
 def tradeoff_curve(model: Pipeline, split: Split, grid: list[float] | None = None,
                    constraint: str = "demographic_parity", seed: int = config.SEED) -> pd.DataFrame:
-    """Accuracy and every fairness metric across ThresholdOptimizer tolerances (FR-18).
-
-    `grid` lists the allowed constraint violation: 0 forces parity, larger values let the
-    model stay closer to its original decisions. The unmitigated model is the first row.
-    Point estimates only (no bootstrap), so the curve is quick to draw.
-    """
     grid = DEFAULT_TOL_GRID if grid is None else grid
     defs = metrics_for("binary")
     rows = []

@@ -1,10 +1,3 @@
-"""Reusable UI pieces: verdict boxes, check gates, pathway cards, and charts.
-
-Colors use the Okabe-Ito colorblind-safe palette, and nothing relies on color alone
-(NFR-9): verdicts carry an icon and a word, charts label their groups and values, and
-every chart has a text table or alt text.
-"""
-
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -39,14 +32,12 @@ VERDICT_ICONS = {"fair": "✅", "unfair": "❌", "insufficient": "❔"}
 
 
 def cap(text: str) -> str:
-    """Capitalize the first letter only."""
     return text[:1].upper() + text[1:]
 
 
 # --- errors ----------------------------------------------------------------------------
 
 def run_page(body: Callable[[], None]) -> None:
-    """Run a page body, turning errors into readable messages, never a stack trace (NFR-15)."""
     try:
         body()
     except (ValidationError, NotImplementedError) as exc:
@@ -64,12 +55,10 @@ def run_page(body: Callable[[], None]) -> None:
 # --- formatting ------------------------------------------------------------------------
 
 def fmt_metric(value: float, unit: str) -> str:
-    """Ratios as 0.81, differences as percentage points."""
     return f"{value:.2f}" if unit == "ratio" else f"{value * 100:.1f} percentage points"
 
 
 def verdict_box(metric: FairnessMetric, finding: Finding) -> None:
-    """Verdict with icon, word, plain-language finding, and plausible range (FR-8, FR-10a)."""
     show = {"fair": st.success, "unfair": st.error, "insufficient": st.info}[metric.verdict]
     def f(x: float) -> str:
         return fmt_metric(x, metric.unit)
@@ -81,13 +70,11 @@ def verdict_box(metric: FairnessMetric, finding: Finding) -> None:
 
 
 def what_does_this_mean(key: str) -> None:
-    """Expandable plain-language explanation (FR-22)."""
     with st.expander("What does this mean?"):
         st.write(explain_metric(key))
 
 
 def metric_header(metric: FairnessMetric) -> None:
-    """Plain-language title with the technical name as a caption."""
     st.subheader(METRIC_TITLES.get(metric.key, metric.name))
     st.caption(f"Technical name: {metric.name}")
 
@@ -95,12 +82,6 @@ def metric_header(metric: FairnessMetric) -> None:
 # --- comprehension checks --------------------------------------------------------------
 
 def check_gate(cfg: AuditConfig, check_id: str) -> bool:
-    """Show a predict-then-reveal question; return True once the result may be shown.
-
-    Wrong answers that match a misconception show its micro-lesson and allow a retry
-    (FR-24 to FR-26). After two wrong tries the correct answer is shown. Expert mode
-    skips the question (FR-29).
-    """
     from ui.data import active_checks
 
     check = next((c for c in active_checks(cfg) if c.check_id == check_id), None)
@@ -151,7 +132,6 @@ def check_gate(cfg: AuditConfig, check_id: str) -> bool:
 # --- cards -----------------------------------------------------------------------------
 
 def pathway_card(finding: Finding) -> None:
-    """Proxy pathway card (FR-13a)."""
     with st.container(border=True):
         st.markdown(f"#### 🔗 {finding.headline}")
         st.write(finding.detail)
@@ -166,7 +146,6 @@ def _layout(fig: go.Figure, height: int = 360) -> go.Figure:
 
 
 def group_rate_chart(audit: AuditResult, spec) -> None:
-    """Favorable-outcome rate per group with 95% error bars and the four-fifths line."""
     groups = audit.per_group
     names = [cap(group_label(spec, g.group)) for g in groups]
     rates = [g.values["selection_rate"] for g in groups]
@@ -191,7 +170,6 @@ def group_rate_chart(audit: AuditResult, spec) -> None:
 
 
 def shap_group_chart(explanation: ExplanationResult, spec, top: int = 10) -> None:
-    """Mean |SHAP| per feature for each group, side by side (FR-11)."""
     table = explanation.shap_by_group.head(top)
     labels = [cap(feature_label(spec, f)) for f in table.index][::-1]
     fig = go.Figure()
@@ -206,7 +184,6 @@ def shap_group_chart(explanation: ExplanationResult, spec, top: int = 10) -> Non
 
 
 def gap_chart(explanation: ExplanationResult, spec, top: int = 8) -> None:
-    """Each feature's share of the gap between groups (FR-13); proxies are labelled."""
     total = explanation.total_gap
     items = list(explanation.gap_contrib.items())[:top]
     proxies = {p.feature for p in explanation.pathways}
@@ -227,7 +204,6 @@ def gap_chart(explanation: ExplanationResult, spec, top: int = 8) -> None:
 
 
 def tradeoff_chart(curve: pd.DataFrame) -> None:
-    """Accuracy against the rate ratio across mitigation settings (FR-18)."""
     fig = go.Figure(go.Scatter(
         x=curve["disparate_impact"], y=curve["accuracy"], mode="lines+markers+text",
         text=curve["setting"], textposition="top center",

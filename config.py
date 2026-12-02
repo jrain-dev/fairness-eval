@@ -1,5 +1,3 @@
-"""Project-wide settings: seed, thresholds, sizes, and file paths (NFR-5)."""
-
 from __future__ import annotations
 
 from pathlib import Path

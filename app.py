@@ -1,9 +1,3 @@
-"""EFAD entry point: streamlit run app.py
-
-Holds the sidebar (dataset, attribute, model, settings), runs the cached audit, shows
-check progress, and routes to the four pages.
-"""
-
 from __future__ import annotations
 
 import streamlit as st

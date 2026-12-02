@@ -1,10 +1,3 @@
-"""Seeded bias injectors for the validation suite (FR-35).
-
-Every scenario starts from a clean base (`make_clean`) in which the sensitive attribute
-is randomly reassigned across rows. That makes it independent of every feature and of
-the label, so the only bias left is the one a scenario deliberately plants.
-"""
-
 from __future__ import annotations
 
 import numpy as np
@@ -19,11 +12,6 @@ def _sensitive(spec: DatasetSpec, sensitive: str | None) -> str:
 
 def make_clean(df: pd.DataFrame, spec: DatasetSpec, seed: int,
                sensitive: str | None = None) -> pd.DataFrame:
-    """S1 base: shuffle the sensitive column so group membership carries no signal.
-
-    Group sizes are unchanged, and in expectation every group has the same label rate
-    and the same feature distribution, so a correct audit should find no bias.
-    """
     col = _sensitive(spec, sensitive)
     rng = np.random.default_rng(seed)
     out = df.copy()
@@ -33,10 +21,6 @@ def make_clean(df: pd.DataFrame, spec: DatasetSpec, seed: int,
 
 def inject_direct_bias(df: pd.DataFrame, spec: DatasetSpec, strength: float, seed: int,
                        group: str | None = None, sensitive: str | None = None) -> pd.DataFrame:
-    """S2: flip a share (`strength`) of favorable labels to unfavorable for one group.
-
-    `group` defaults to the alphabetically first group (e.g. 'Female').
-    """
     col = _sensitive(spec, sensitive)
     group = group or sorted(df[col].astype(str).unique())[0]
     rng = np.random.default_rng(seed)
@@ -53,16 +37,6 @@ def inject_direct_bias(df: pd.DataFrame, spec: DatasetSpec, strength: float, see
 def inject_proxy_bias(df: pd.DataFrame, spec: DatasetSpec, proxy: str, strength: float,
                       seed: int, group: str | None = None, sensitive: str | None = None,
                       link: float = 0.8) -> pd.DataFrame:
-    """S3: make `proxy` track the sensitive attribute, then bias labels through `proxy`.
-
-    1. The proxy's values are split into two halves, A and B. With probability `link`,
-       members of `group` get a random value from A and everyone else a value from B.
-    2. A share (`strength`) of favorable labels among rows whose proxy is in A is
-       flipped to unfavorable, whatever their group.
-
-    The label bias therefore runs through the proxy, not through the attribute, and a
-    model trained without the attribute still reproduces it.
-    """
     col = _sensitive(spec, sensitive)
     group = group or sorted(df[col].astype(str).unique())[0]
     rng = np.random.default_rng(seed)
@@ -88,7 +62,6 @@ def inject_proxy_bias(df: pd.DataFrame, spec: DatasetSpec, proxy: str, strength:
 
 def subsample_group(df: pd.DataFrame, spec: DatasetSpec, group: str, n: int, seed: int,
                     sensitive: str | None = None) -> pd.DataFrame:
-    """S4/S5: keep only `n` randomly chosen rows of one group (all rows if it has fewer)."""
     col = _sensitive(spec, sensitive)
     members = df.index[df[col].astype(str) == group]
     if len(members) <= n:

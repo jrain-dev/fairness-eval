@@ -1,5 +1,3 @@
-"""Page 1: who is disadvantaged, and by how much? (FR-6 to FR-10b, FR-20, FR-22, FR-24)"""
-
 import pandas as pd
 import streamlit as st
 

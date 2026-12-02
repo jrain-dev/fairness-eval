@@ -1,18 +1,3 @@
-"""Bias-injection validation suite (FR-36 to FR-38, NFR-16).
-
-    python -m validation.run              # full suite: every scenario x dataset x 20 seeds
-    python -m validation.run --seeds 3    # quick check
-
-Each run plants a known bias, trains a fresh model, and audits it through
-`audit.engine.run_audit`, exactly as the UI does. Results are written to
-validation/results.md.
-
-Decision rules (stated in the results file too):
-- Detection = the disparate impact verdict is Unfair (FR-8's default metric).
-- False alarm = any of the three metrics is Unfair.
-- "Never Fair" (S5) = the disparate impact verdict is never Fair.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -48,7 +33,6 @@ def _dataset(name: str):
 
 
 def build_data(scenario: dict, ds: dict, df: pd.DataFrame, spec, seed: int) -> pd.DataFrame:
-    """Apply a scenario's injection to the clean base."""
     sens, group = ds["sensitive"], ds["group"]
     data = make_clean(df, spec, seed, sens)
     kind = scenario["injection"]
@@ -63,7 +47,6 @@ def build_data(scenario: dict, ds: dict, df: pd.DataFrame, spec, seed: int) -> p
 
 
 def run_one(scenario: dict, ds_name: str, ds: dict, seed: int, model: str) -> dict:
-    """One seeded run of one scenario on one dataset."""
     warnings.filterwarnings("ignore")
     df, spec = _dataset(ds_name)
     data = build_data(scenario, ds, df, spec, seed)
@@ -97,7 +80,6 @@ def run_one(scenario: dict, ds_name: str, ds: dict, seed: int, model: str) -> di
 
 
 def summarize_runs(runs: pd.DataFrame) -> dict:
-    """Per-scenario statistics from its runs."""
     out = {
         "runs": len(runs),
         "group_n": int(runs["group_n"].median()),
@@ -136,8 +118,6 @@ def _check_targets(scenario: dict, ds_name: str, stats: dict) -> list[dict]:
 def run_scenarios(path: Path = SCENARIOS_PATH, seeds: int | None = None,
                   datasets: list[str] | None = None, n_jobs: int = -1,
                   write: bool = True) -> pd.DataFrame:
-    """Run every scenario over every dataset and seed; return one row per (scenario, dataset)
-    and write validation/results.md."""
     with open(path, encoding="utf-8") as f:
         spec = json.load(f)
     n_seeds = seeds or spec["seeds"]
@@ -193,7 +173,6 @@ def _target_rows(result: pd.DataFrame) -> list[str]:
 
 
 def render_summary(result: pd.DataFrame, n_seeds: int, elapsed: float) -> str:
-    """Compact results for the README (FR-38)."""
     targets = [t for ts in result["targets"] for t in ts]
     met = sum(t["passed"] for t in targets)
     lines = [f"{met} of {len(targets)} FR-37 targets met ({n_seeds} seeds per scenario, "
@@ -209,7 +188,6 @@ def render_summary(result: pd.DataFrame, n_seeds: int, elapsed: float) -> str:
 
 
 def update_readme(section: str, path: Path = README_PATH) -> None:
-    """Replace the text between the validation markers in the README, if present."""
     if not path.exists():
         return
     text = path.read_text(encoding="utf-8")
@@ -222,7 +200,6 @@ def update_readme(section: str, path: Path = README_PATH) -> None:
 
 def render_markdown(result: pd.DataFrame, n_seeds: int, elapsed: float,
                     notes: list[str] | None = None) -> str:
-    """The results table and FR-37 target summary as Markdown."""
     lines = [
         "# Validation results",
         "",
@@ -266,7 +243,6 @@ def render_markdown(result: pd.DataFrame, n_seeds: int, elapsed: float,
 
 
 def main() -> None:
-    """Command-line entry point."""
     parser = argparse.ArgumentParser(description="Run the EFAD bias-injection suite.")
     parser.add_argument("--seeds", type=int, default=None, help="seeds per scenario (default 20)")
     parser.add_argument("--datasets", nargs="*", default=None, help="limit to these datasets")

@@ -1,21 +1,3 @@
-"""Generate every report figure as PNG (for documents) and PDF (vector, for LaTeX).
-
-Run from anywhere:
-    python docs/figures/make_figures.py            # all figures
-    python docs/figures/make_figures.py --only 03 11
-
-Outputs go next to this script: <name>.png, <name>.pdf, and data/<name>.csv with the
-numbers behind each figure (the table-view twin of every chart).
-
-The validation figures (11-15) read validation/runs.csv and validation/results.csv,
-written by `python -m validation.run`. Everything else is computed fresh with the same
-audit engine the app uses, so the figures match what the dashboard shows.
-
-Colors: categorical slots 1-3 of the validated reference palette (all-pairs
-colorblind-safe), and the fixed status colors for verdicts. Verdicts always carry a
-marker shape and a text label as well as a color.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -99,7 +81,6 @@ def cap(text: str) -> str:
 
 
 def header(fig, title: str, subtitle: str = "") -> None:
-    """Left-aligned figure title and secondary-ink subtitle."""
     fig.text(0.01, 1.0, title, ha="left", va="bottom", fontsize=13, fontweight="bold",
              color=INK, transform=fig.transFigure)
     if subtitle:
@@ -113,7 +94,6 @@ def grid(ax, axis: str = "x") -> None:
 
 
 def save(fig, name: str, data: pd.DataFrame) -> None:
-    """Write PNG + PDF and the figure's data table."""
     DATA_DIR.mkdir(exist_ok=True)
     for ext in ("png", "pdf"):
         fig.savefig(HERE / f"{name}.{ext}", bbox_inches="tight", pad_inches=0.15)
@@ -123,7 +103,6 @@ def save(fig, name: str, data: pd.DataFrame) -> None:
 
 
 def legend_below(fig, handles=None, ncol: int = 3, y: float = -0.02) -> None:
-    """Figure-level legend under the plot area, so it never covers data."""
     if handles is None:
         handles = [h for ax in fig.axes for h in ax.get_legend_handles_labels()[0]]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, y), ncol=ncol)
@@ -194,7 +173,6 @@ def config_label(ds, sens, model, in_model) -> str:
 # --- figures ---------------------------------------------------------------------------
 
 def fig01_rates_data_vs_model():
-    """True label rate vs predicted favorable rate, per sex (Adult)."""
     _, spec = data("adult")
     sp = get_split("adult", "sex")
     b = get_audit("adult", "sex")
@@ -233,7 +211,6 @@ def fig01_rates_data_vs_model():
 
 
 def fig02_rates_by_race():
-    """Predicted favorable rate per race group, with intervals and group sizes."""
     _, spec = data("adult")
     b = get_audit("adult", "race")
     df = pd.DataFrame([{"group": g.group, "label": cap(group_label(spec, g.group)), "n": g.n,
@@ -263,7 +240,6 @@ def fig02_rates_by_race():
 
 
 def fig03_verdicts_forest():
-    """Every metric's value and 95% interval against its threshold, for six configurations."""
     rows = []
     for cfg in CONFIGS:
         b = get_audit(*cfg)
@@ -304,7 +280,6 @@ def fig03_verdicts_forest():
 
 
 def fig04_verdict_logic():
-    """Schematic of how an interval's position sets the verdict."""
     cases = [
         ("Whole range above the limit", 0.90, 0.85, 0.95, "fair"),
         ("Range crosses the limit", 0.79, 0.70, 0.88, "insufficient"),
@@ -333,7 +308,6 @@ def fig04_verdict_logic():
 
 
 def fig05_shap_by_group():
-    """Mean |SHAP| per feature, women vs men (Adult, sex as an input)."""
     _, spec = data("adult")
     b = get_audit("adult", "sex", explain=True)
     table = b.explanation.shap_by_group.head(10)
@@ -357,7 +331,6 @@ def fig05_shap_by_group():
 
 
 def fig06_gap_decomposition():
-    """Each feature's share of the gap, with proxy pathways emphasised (sex removed)."""
     _, spec = data("adult")
     b = get_audit("adult", "sex", in_model=False, explain=True)
     e = b.explanation
@@ -389,7 +362,6 @@ def fig06_gap_decomposition():
 
 
 def fig07_proxy_association():
-    """Cramér's V of every feature with sex (Adult)."""
     df_raw, spec = data("adult")
     sp = get_split("adult", "sex")
     scores = detect_proxies(sp.X_test, sp.s_test, top_k=None, exclude=["sex"])
@@ -415,7 +387,6 @@ def fig07_proxy_association():
 
 
 def fig08_flip_rates():
-    """Counterfactual flip rate with and without sex as an input."""
     sp = get_split("adult", "sex")
     rows = []
     for model in ("logreg", "rf"):
@@ -444,7 +415,6 @@ def fig08_flip_rates():
 
 
 def fig09_mitigation():
-    """Before/after for reweighing and ThresholdOptimizer (Adult, sex)."""
     _, spec = data("adult")
     sp = get_split("adult", "sex")
     model = get_model("adult", "sex")
@@ -491,7 +461,6 @@ def fig09_mitigation():
 
 
 def fig10_tradeoff():
-    """Accuracy vs rate ratio across ThresholdOptimizer tolerances."""
     sp = get_split("adult", "sex")
     curve = tradeoff_curve(get_model("adult", "sex"), sp)
     tol = curve[curve["tolerance"].notna()].sort_values("tolerance")

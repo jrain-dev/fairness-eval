@@ -1,6 +1,3 @@
-"""Bootstrap confidence intervals, three-state verdicts, and small-group warnings
-(FR-8, FR-10, FR-10b, NFR-11)."""
-
 from __future__ import annotations
 
 import math
@@ -16,16 +13,6 @@ from audit.metrics import Counts, MetricDef, confusion_counts, encode_groups
 
 def bootstrap_counts(y_true, y_pred, codes: np.ndarray, n_groups: int,
                      n_boot: int = config.N_BOOT, seed: int = config.SEED) -> Counts:
-    """Stratified bootstrap: resample rows within each group, keeping group sizes fixed.
-
-    Every binary metric depends only on each group's four confusion cells (TN, FP, FN,
-    TP). Resampling n_g rows with replacement gives cell counts that follow a
-    multinomial distribution with the observed cell shares, so we draw those counts
-    directly. The result has the same distribution as row resampling, without building
-    n_boot x n_g index arrays.
-
-    Returns counts with shape (n_boot, n_groups), ready for any metric's `from_counts`.
-    """
     rng = np.random.default_rng(seed)
     yt = np.asarray(y_true).astype(bool)
     yp = np.asarray(y_pred).astype(bool)
@@ -50,7 +37,6 @@ def bootstrap_counts(y_true, y_pred, codes: np.ndarray, n_groups: int,
 
 
 def percentile_ci(samples: np.ndarray, level: float = config.CI_LEVEL) -> tuple[float, float]:
-    """Percentile interval of bootstrap samples, ignoring undefined (NaN) resamples."""
     samples = np.asarray(samples, dtype=float)
     samples = samples[~np.isnan(samples)]
     if samples.size == 0:
@@ -63,11 +49,6 @@ def percentile_ci(samples: np.ndarray, level: float = config.CI_LEVEL) -> tuple[
 def bootstrap_ci(metric_fn: MetricDef | Callable, y_true, y_pred, sensitive,
                  n_boot: int = config.N_BOOT, seed: int = config.SEED,
                  level: float = config.CI_LEVEL) -> tuple[float, float]:
-    """95% bootstrap CI for a metric, resampling within groups.
-
-    A registered MetricDef uses the fast vectorized path; any other callable
-    `(y_true, y_pred, sensitive) -> float` is resampled one draw at a time.
-    """
     codes, groups = encode_groups(sensitive)
     if isinstance(metric_fn, MetricDef):
         counts = bootstrap_counts(y_true, y_pred, codes, len(groups), n_boot, seed)
@@ -89,15 +70,6 @@ def bootstrap_ci(metric_fn: MetricDef | Callable, y_true, y_pred, sensitive,
 def verdict(value: float, ci: tuple[float, float], threshold: float,
             higher_is_fairer: bool, group_n: int | None = None,
             min_n: int = config.MIN_GROUP_N) -> str:
-    """Three-state verdict from a confidence interval (FR-8).
-
-    fair: the whole interval is on the fair side of the threshold (the boundary counts as fair).
-    unfair: the whole interval is on the unfair side.
-    insufficient: the interval crosses the threshold, or is undefined, or the smallest
-    group has fewer than `min_n` people. Percentile bootstrap intervals are too narrow for
-    tiny groups, so they are never trusted for a Fair or Unfair verdict (validation S4).
-    Never returns "fair" when the interval crosses the threshold (NFR-11).
-    """
     lo, hi = ci
     if any(math.isnan(x) for x in (value, lo, hi)):
         return "insufficient"
@@ -117,7 +89,6 @@ def verdict(value: float, ci: tuple[float, float], threshold: float,
 
 
 def small_group_warnings(sensitive, min_n: int = config.MIN_GROUP_N) -> list[str]:
-    """Plain-language warnings for groups smaller than `min_n` in the test set (FR-10b)."""
     counts = pd.Series(sensitive).astype(str).value_counts()
     return [
         f"Only {n} people in group '{g}' (fewer than {min_n}); "

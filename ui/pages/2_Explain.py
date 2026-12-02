@@ -1,5 +1,3 @@
-"""Page 2: why does the gap exist? (FR-11 to FR-15)"""
-
 import pandas as pd
 import streamlit as st
 

@@ -1,8 +1,3 @@
-"""Markdown audit report (FR-23), including the comprehension-check record (FR-28, FR-29).
-
-Pure text generation: no Streamlit, so the same report can be built in tests.
-"""
-
 from __future__ import annotations
 
 from audit.summarize import (
@@ -46,7 +41,6 @@ def build_report(spec: DatasetSpec, model_label: str, audit: AuditResult,
                  states: dict[str, CheckState], check_ids: list[str],
                  expert_mode: bool = False, override: bool = False,
                  generated_on: str = "") -> str:
-    """The full audit report as Markdown."""
     attr = feature_label(spec, audit.sensitive_attr)
     out = [
         "# Fairness audit report",

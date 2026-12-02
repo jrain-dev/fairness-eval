@@ -1,9 +1,3 @@
-"""One entry point for a full audit, shared by the UI and the validation suite.
-
-Both call `run_audit` the same way, so passing validation means the UI shows the same
-verdicts (section 7, boundary rules).
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -28,8 +22,6 @@ from models.train_models import build_pipeline, model_features
 
 @dataclass
 class AuditBundle:
-    """Everything one audit produces, computed once and cached by the UI."""
-
     spec: DatasetSpec
     split: Split
     model: Pipeline
@@ -43,7 +35,6 @@ class AuditBundle:
 
 def train(spec: DatasetSpec, split: Split, model: str = "logreg",
           sensitive_in_model: bool = True, seed: int = config.SEED) -> Pipeline:
-    """Fit a fresh pipeline on the training split."""
     exclude = [] if sensitive_in_model else [split.sensitive]
     return build_pipeline(spec, model, exclude=exclude, seed=seed).fit(split.X_train, split.y_train)
 
@@ -53,7 +44,6 @@ def run_audit(spec: DatasetSpec, split: Split, model: Pipeline,
               seed: int = config.SEED, min_group_n: int = config.MIN_GROUP_N,
               shap_sample: int = config.SHAP_SAMPLE, explain: bool = True,
               counterfactual: bool = True) -> AuditBundle:
-    """Predict once, then run metrics, explanations, and the flip test on the test set."""
     if spec.task_type != "binary":
         raise NotImplementedError(f"Audits for '{spec.task_type}' tasks are not implemented yet.")
     X_test, s_test = split.X_test, split.s_test
